@@ -107,13 +107,17 @@ def main():
                                 if (!txt) continue;
                                 const fo = el.closest('foreignObject');
                                 if (fo) {
+                                    const target = el.querySelector('p') || el;
                                     const foRect = fo.getBoundingClientRect();
-                                    const elRect = el.getBoundingClientRect();
-                                    if (elRect.width > foRect.width + 4) {
+                                    const elRect = target.getBoundingClientRect();
+                                    if (elRect.width > foRect.width + 4 || elRect.bottom > foRect.bottom + 4 || elRect.top < foRect.top - 4) {
                                         ov.push({
                                             text: txt.slice(0, 60),
-                                            elWidth: Math.round(elRect.width),
-                                            foWidth: Math.round(foRect.width)
+                                            elW: Math.round(elRect.width),
+                                            foW: Math.round(foRect.width),
+                                            elH: Math.round(elRect.height),
+                                            foH: Math.round(foRect.height),
+                                            dyBottom: Math.round(elRect.bottom - foRect.bottom)
                                         });
                                     }
                                 } else if (el.scrollWidth > el.clientWidth + 4) {
