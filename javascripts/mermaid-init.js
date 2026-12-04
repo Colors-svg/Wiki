@@ -26,7 +26,7 @@
             darkMode: true,
             background: 'transparent',
             fontFamily: FONT_FAMILY,
-            fontSize: '15px',
+            fontSize: '14px',
             primaryColor: '#161b22',
             primaryTextColor: '#e6edf3',
             primaryBorderColor: '#35944B',
@@ -68,7 +68,7 @@
             darkMode: false,
             background: 'transparent',
             fontFamily: FONT_FAMILY,
-            fontSize: '15px',
+            fontSize: '14px',
             primaryColor: '#f6f8fa',
             primaryTextColor: '#1f2328',
             primaryBorderColor: '#026937',
@@ -108,21 +108,21 @@
           },
       flowchart: {
         htmlLabels: true,
-        padding: 20,
-        nodeSpacing: 48,
-        rankSpacing: 56,
-        wrappingWidth: 260,
+        padding: 14,
+        nodeSpacing: 36,
+        rankSpacing: 44,
+        wrappingWidth: 240,
         curve: 'basis',
         useMaxWidth: true
       },
       sequence: {
-        diagramMarginX: 24,
-        diagramMarginY: 16,
-        actorMargin: 50,
-        boxMargin: 12,
-        boxTextMargin: 8,
-        noteMargin: 12,
-        messageMargin: 36,
+        diagramMarginX: 20,
+        diagramMarginY: 14,
+        actorMargin: 44,
+        boxMargin: 10,
+        boxTextMargin: 6,
+        noteMargin: 10,
+        messageMargin: 32,
         useMaxWidth: true,
         wrap: true
       },
@@ -131,8 +131,8 @@
         textPosition: 0.7
       },
       mindmap: {
-        padding: 18,
-        maxNodeWidth: 220,
+        padding: 14,
+        maxNodeWidth: 200,
         useMaxWidth: true
       }
     };
@@ -209,7 +209,9 @@
             }
             var svg = box.querySelector('svg');
             if (svg) {
-              svg.style.maxWidth = '100%';
+              if (!svg.style.maxWidth) {
+                svg.style.maxWidth = '100%';
+              }
               svg.style.height = 'auto';
             }
             box.setAttribute('data-mermaid-rendered', 'true');
