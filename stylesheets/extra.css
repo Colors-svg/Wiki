@@ -596,19 +596,16 @@ body {
   overflow: visible;
 }
 
-.md-typeset .wiki-diagram .nodeLabel {
-  padding: 0 6px;
-  line-height: 1.3;
-  white-space: normal;
+.md-typeset .wiki-diagram foreignObject p,
+.md-typeset .wiki-diagram foreignObject div,
+.md-typeset .mermaid foreignObject p,
+.md-typeset .mermaid foreignObject div {
+  margin: 0 !important;
 }
 
+.md-typeset .wiki-diagram .nodeLabel,
 .md-typeset .wiki-diagram .edgeLabel {
-  line-height: 1.3;
-  white-space: normal;
-}
-
-.md-typeset .wiki-diagram .edgeLabel:not(:empty) {
-  padding: 2px 6px;
+  display: inline-block;
 }
 
 .wiki-mermaid-error {
