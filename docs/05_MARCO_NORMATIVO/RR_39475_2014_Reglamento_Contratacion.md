@@ -59,7 +59,7 @@ Conforme a las facultades excepcionales del **Decreto Ley 393 de 1991, Decreto L
 
 ```mermaid
 flowchart LR
-    subgraph Adquisiciones CTeI Exoneradas
+    subgraph CTeIExoneradas["Adquisiciones CTeI Exoneradas"]
         A[Reactivos y Químicos Especializados]
         B[Equipos Científicos de Laboratorio]
         C[Suscripciones Bases de Datos Científicas]
@@ -69,7 +69,7 @@ flowchart LR
         G[Publicaciones Científicas Indexadas]
     end
     
-    Adquisiciones CTeI Exoneradas --> ProcesoDirecto[Contratación Directa CTeI\n- Sin Pliegos Ordinarios\n- Con Oferta Directa\n- Con Aceptación Electrónica]
+    CTeIExoneradas --> ProcesoDirecto["Contratación Directa CTeI\n- Sin Pliegos Ordinarios\n- Con Oferta Directa\n- Con Aceptación Electrónica"]
 ```
 
 ### Compras a Proveedores Extranjeros (Artículos 47 y 48)

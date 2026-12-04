@@ -7,7 +7,7 @@ theme:
   name: material
   custom_dir: overrides
   language: es
-  logo: assets/logo_udea_vertical_facultad_de_ingenier_a_blanco.svg
+  logo: assets/logo-udea-blanco.svg
   favicon: assets/favicon.svg
   palette:
     # Modo oscuro por defecto con toggle a claro
@@ -44,6 +44,8 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/vendor/mermaid.min.js
+  - javascripts/mermaid-init.js
   - javascripts/diagram-zoom.js
   - javascripts/site-logo.js
 
@@ -53,7 +55,7 @@ markdown_extensions:
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: wiki-mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true

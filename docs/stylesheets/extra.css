@@ -186,7 +186,7 @@ body {
 
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
-  height: 2.55rem;
+  height: 2.05rem;
   width: auto;
 }
 
@@ -571,24 +571,52 @@ body {
 .diagram-zoom-wrap {
   position: relative;
   margin: 1.5rem 0;
-  padding: 1rem;
+  padding: 2.4rem 1rem 1.25rem;
   background-color: var(--wiki-surface);
   border: 1px solid var(--wiki-border);
-  border-radius: 6px;
+  border-radius: 8px;
   width: 100%;
   overflow-x: auto;
 }
 
+.md-typeset .wiki-diagram,
 .md-typeset .mermaid {
   width: 100%;
   text-align: center;
-  font-size: 14px;
 }
 
+.md-typeset .wiki-diagram svg,
 .md-typeset .mermaid svg {
   max-width: 100%;
   height: auto;
-  font-size: 14px !important;
+}
+
+.md-typeset .wiki-diagram foreignObject,
+.md-typeset .mermaid foreignObject {
+  overflow: visible;
+}
+
+.md-typeset .wiki-diagram .nodeLabel {
+  padding: 4px 10px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.md-typeset .wiki-diagram .edgeLabel {
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.md-typeset .wiki-diagram .edgeLabel:not(:empty) {
+  padding: 2px 6px;
+}
+
+.wiki-mermaid-error {
+  text-align: left;
+  border: 1px solid #f85149;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0;
 }
 
 .diagram-zoom-btn {
@@ -598,64 +626,142 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.55rem;
+  padding: 0.28rem 0.65rem;
   font-size: 12px;
   font-weight: 500;
   color: var(--wiki-text-muted);
   background-color: var(--wiki-bg);
   border: 1px solid var(--wiki-border);
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 
 .diagram-zoom-btn:hover {
   color: var(--wiki-text);
-  border-color: var(--wiki-text-muted);
+  border-color: var(--wiki-udea-accent);
+  background-color: var(--wiki-surface-hover);
 }
 
 dialog.diagram-lightbox {
   background-color: var(--wiki-bg);
   color: var(--wiki-text);
   border: 1px solid var(--wiki-border);
-  border-radius: 8px;
-  max-width: 92vw;
-  max-height: 90vh;
-  width: 1100px;
+  border-radius: 10px;
+  max-width: 94vw;
+  max-height: 92vh;
+  width: 1180px;
   padding: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
 }
 
 dialog.diagram-lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(2px);
 }
 
 .diagram-lightbox-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1rem;
   border-bottom: 1px solid var(--wiki-border);
   background-color: var(--wiki-surface);
 }
 
-.diagram-lightbox-actions {
-  display: flex;
+.diagram-lightbox-title {
+  display: inline-flex;
+  align-items: center;
   gap: 0.5rem;
+  font-size: 14px;
+  color: var(--wiki-text);
+  min-width: 0;
 }
 
-.diagram-lightbox-actions button {
+.diagram-lightbox-title svg {
+  color: var(--wiki-udea-accent);
+  flex-shrink: 0;
+}
+
+.diagram-lightbox-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diagram-lightbox-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.diagram-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   background-color: var(--wiki-bg);
   color: var(--wiki-text);
   border: 1px solid var(--wiki-border);
-  border-radius: 4px;
-  padding: 0.25rem 0.6rem;
-  font-size: 13px;
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.diagram-lightbox-btn:hover {
+  background-color: var(--wiki-surface-hover);
+  border-color: var(--wiki-udea-accent);
+}
+
+.diagram-lightbox-close:hover {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+.diagram-zoom-level {
+  min-width: 3.1rem;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--wiki-text-muted);
+}
+
+.diagram-lightbox-sep {
+  width: 1px;
+  height: 1.25rem;
+  background-color: var(--wiki-border);
+  margin: 0 0.15rem;
 }
 
 .diagram-lightbox-body {
   padding: 1.5rem;
   overflow: auto;
-  max-height: calc(90vh - 60px);
+  max-height: calc(92vh - 58px);
+  cursor: grab;
+}
+
+.diagram-lightbox-body.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.diagram-lightbox-scaler {
+  transform-origin: top center;
+  transition: transform 120ms ease-out;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram-lightbox-scaler .wiki-diagram,
+.diagram-lightbox-scaler .mermaid {
+  width: auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -875,7 +981,7 @@ dialog.diagram-lightbox::backdrop {
 }
 
 .wiki-footer-brand__logo {
-  height: 32px;
+  height: 36px;
   width: auto;
   border: none !important;
   border-radius: 0 !important;

@@ -34,9 +34,9 @@ La **Resolución Rectoral 00968 de 2026** establece por primera vez un marco nor
 flowchart TD
     FinProyecto[Vencimiento del Cronograma del Proyecto] --> TipoSolicitud{¿Qué Necesita el Proyecto?}
     
-    TipoSolicitud -- "Continuar Actividades Técnicas,\nExperimentos o Gastos" --> Prorroga[Prórroga de Plazo para Ejecución\n- Art. 2 literal b y Art. 7\n- Máximo 50% del tiempo inicial (Excepcional 100%)\n- Requiere aval del Centro + Consejo Facultad + CODI\n- Mantiene ejecución presupuestal y horas de dedicación]
+    TipoSolicitud -- "Continuar Actividades Técnicas,\nExperimentos o Gastos" --> Prorroga["Prórroga de Plazo para Ejecución\n- Art. 2 literal b y Art. 7\n- Máximo 50% del tiempo inicial (Excepcional 100%)\n- Requiere aval del Centro + Consejo Facultad + CODI\n- Mantiene ejecución presupuestal y horas de dedicación"]
     
-    TipoSolicitud -- "Solo Acreditar Publicación,\nPatente o Dictamen de Terceros" --> PlazoAdicional[Plazo para Cumplimiento de Compromisos\n- Art. 2 literal c y Art. 12\n- Hasta por 1 Año (Máximo absoluto 2 Años)\n- NO reabre ejecución presupuestal\n- NO otorga nuevas horas en plan de trabajo\n- Estado SIIU: 'Con plazo adicional autorizado']
+    TipoSolicitud -- "Solo Acreditar Publicación,\nPatente o Dictamen de Terceros" --> PlazoAdicional["Plazo para Cumplimiento de Compromisos\n- Art. 2 literal c y Art. 12\n- Hasta por 1 Año (Máximo absoluto 2 Años)\n- NO reabre ejecución presupuestal\n- NO otorga nuevas horas en plan de trabajo\n- Estado SIIU: 'Con plazo adicional autorizado'"]
 ```
 
 | Criterio Comparativo | Prórroga de Plazo de Ejecución (Art. 2b) | Plazo Adicional de Compromisos (Art. 2c, 12) |
