@@ -597,8 +597,8 @@ body {
 }
 
 .md-typeset .wiki-diagram .nodeLabel {
-  padding: 4px 10px;
-  line-height: 1.35;
+  padding: 0 6px;
+  line-height: 1.3;
   white-space: normal;
 }
 
