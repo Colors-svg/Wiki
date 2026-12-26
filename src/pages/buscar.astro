@@ -56,6 +56,12 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
           searching: 'Buscando "[SEARCH_TERM]"...',
         },
       });
+      const params = new URLSearchParams(window.location.search);
+      const initialQuery = params.get('q');
+      if (initialQuery) {
+        ui.triggerSearch(initialQuery);
+      }
+
       document.querySelectorAll('#wiki-quick-queries button[data-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const q = btn.getAttribute('data-q') || '';

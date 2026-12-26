@@ -55,6 +55,7 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       components: {
+        Header: './src/components/Header.astro',
         Footer: './src/components/Footer.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
       },
@@ -70,8 +71,8 @@ export default defineConfig({
           label: 'Conoce la UdeA',
           items: [
             { label: 'Inicio', link: '/' },
-            { label: 'Inicio rápido (5 min)', link: '/inicio-rapido/' },
             { label: 'Cómo funciona la UdeA', link: '/conoce-udea/' },
+            { label: 'Inicio rápido (5 min)', link: '/inicio-rapido/' },
             { label: 'Preguntas frecuentes (FAQ)', link: '/faq/' },
             { label: 'Glosario de conceptos', link: '/04_glosario_y_conceptos/glosario_terminos_siiu/' },
             {
@@ -93,10 +94,11 @@ export default defineConfig({
         },
         {
           label: 'Operación SIIU',
+          collapsed: true,
           items: [
             {
               label: 'Roles y gobernanza',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Investigador principal y tutor', link: '/01_roles/rol_investigador/' },
                 { label: 'Centro de investigación', link: '/01_roles/rol_centro_investigacion/' },
@@ -107,7 +109,7 @@ export default defineConfig({
             },
             {
               label: 'Procesos clave',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Matrícula de proyectos', link: '/02_procesos_clave/matricula_proyectos/' },
                 { label: 'Evaluación y aval', link: '/02_procesos_clave/evaluacion_y_aval/' },

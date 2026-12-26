@@ -1,0 +1,86 @@
+---
+import config from 'virtual:starlight/user-config';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+
+const path = Astro.url.pathname.toLowerCase();
+const navItems = [
+  { label: 'Conoce la UdeA', href: '/Wiki/conoce-udea/', match: ['/conoce-udea', '/inicio-rapido', '/faq', '/facultad-fce', '/04_glosario_y_conceptos', '/00_inicio_y_mocs/moc_ciclo', '/00_inicio_y_mocs/moc_por_roles'] },
+  { label: 'Operación SIIU', href: '/Wiki/02_procesos_clave/matricula_proyectos/', match: ['/01_roles', '/02_procesos_clave', '/03_guias_rapidas_cheat_sheets'] },
+  { label: 'Normativa', href: '/Wiki/00_inicio_y_mocs/moc_marco_normativo/', match: ['/05_marco_normativo', '/moc_marco_normativo'] },
+  { label: 'Ecosistema', href: '/Wiki/07_investigacion_central_udea/', match: ['/06_ciencias_economicas_cic', '/07_investigacion_central_udea'] },
+  { label: 'Buscar', href: '/Wiki/buscar/', match: ['/buscar'] },
+];
+
+const isActive = (matches: string[]) => matches.some((m) => path.includes(m));
+const shouldRenderSearch = config.pagefind;
+---
+
+<div class="wiki-header">
+  <div class="wiki-header__left">
+    <SiteTitle />
+  </div>
+
+  <nav class="wiki-topnav" aria-label="Navegación principal">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class:list={['wiki-topnav__link', { 'is-active': isActive(item.match) }]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="wiki-header__right">
+    {shouldRenderSearch && (
+      <div class="wiki-header__search">
+        <Search />
+      </div>
+    )}
+    <div class="wiki-header__icons sl-hidden md:sl-flex">
+      <SocialIcons />
+      <button
+        type="button"
+        class="wiki-theme-btn"
+        aria-label="Cambiar entre modo claro y oscuro"
+        title="Cambiar tema"
+        data-wiki-theme-toggle
+      >
+        <svg class="wiki-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="wiki-icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const key = 'starlight-theme';
+    function apply(next) {
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem(key, next); } catch (_) {}
+      if (window.StarlightThemeProvider && typeof window.StarlightThemeProvider.updatePickers === 'function') {
+        window.StarlightThemeProvider.updatePickers(next);
+      }
+    }
+    // Default cleanly to light if user hasn't picked dark explicitly
+    try {
+      const saved = localStorage.getItem(key);
+      if (!saved) apply('light');
+    } catch (_) {}
+
+    document.addEventListener('click', function (ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-wiki-theme-toggle]') : null;
+      if (!btn) return;
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      apply(current === 'dark' ? 'light' : 'dark');
+    });
+  })();
+</script>

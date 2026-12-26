@@ -2,61 +2,69 @@
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import EditLink from '@astrojs/starlight/components/EditLink.astro';
 import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
+
+const isSplash = Astro.locals.starlightRoute.entry.data.template === 'splash';
 ---
 
 <footer class="wiki-footer sl-flex" data-pagefind-ignore>
-  <div class="meta sl-flex wiki-footer-meta">
-    <EditLink />
-    <LastUpdated />
-  </div>
-  <Pagination />
-
-  <!-- Arte único UdeA: montañas del Valle de Aburrá, aves y red de conocimiento -->
-  <div class="wiki-footer-art" aria-hidden="true">
-    <img class="wiki-art-light" src="/Wiki/art/udea-horizonte-light.svg" alt="" loading="lazy" />
-    <img class="wiki-art-dark" src="/Wiki/art/udea-horizonte-dark.svg" alt="" loading="lazy" />
-  </div>
-
-  <div class="wiki-footer-shell">
-    <div class="wiki-footer-inner">
-      <div class="wiki-footer-top">
-        <div class="wiki-footer-brand">
-          <img class="wiki-logo-l" src="/Wiki/favicon.svg" alt="Wiki SIIU" width="28" height="28" />
-          <span>Wiki SIIU — Universidad de Antioquia</span>
-        </div>
-        <a class="wiki-footer-top-btn" href="#_top">Volver arriba ↑</a>
+  {!isSplash && (
+    <div class="wiki-footer-docnav">
+      <div class="meta sl-flex wiki-footer-meta">
+        <EditLink />
+        <LastUpdated />
       </div>
+      <Pagination />
+    </div>
+  )}
 
-      <div class="wiki-footer-cols">
-        <div>
-          <h3>Aprende la UdeA</h3>
-          <p>Base de conocimiento comunitaria independiente para entender cómo funciona la Universidad y gestionar proyectos en el SIIU.</p>
-          <a class="wiki-footer-link" href="/Wiki/inicio-rapido/">Ruta rápida (5 min) →</a>
-        </div>
-        <div>
-          <h3>Búsqueda y código</h3>
-          <p>Encuentra guías, normas, comités y grupos con filtros por tipo, unidad y perfil. Proyecto abierto en GitHub.</p>
-          <a class="wiki-footer-link" href="/Wiki/buscar/">Abrir búsqueda con filtros →</a>
-        </div>
-        <div>
-          <h3>Enlaces oficiales</h3>
-          <ul>
-            <li><a href="https://www.udea.edu.co/" target="_blank" rel="noopener noreferrer">Portal Universidad de Antioquia</a></li>
-            <li><a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/investigacion" target="_blank" rel="noopener noreferrer">Vicerrectoría de Investigación</a></li>
-            <li><a href="/Wiki/03_guias_rapidas_cheat_sheets/catalogo_formatos_oficiales/">Catálogo de formatos</a></li>
-            <li><a href="https://github.com/Colors-svg/Wiki" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a></li>
-          </ul>
-        </div>
-      </div>
+  <!-- Arte único UdeA a ancho completo (montañas Valle de Aburrá, aves y red de conocimiento) -->
+  <div class="wiki-footer-fullbleed">
+    <div class="wiki-footer-art" aria-hidden="true">
+      <img class="wiki-art-light" src="/Wiki/art/udea-horizonte-light.svg" alt="" loading="lazy" />
+      <img class="wiki-art-dark" src="/Wiki/art/udea-horizonte-dark.svg" alt="" loading="lazy" />
+    </div>
 
-      <div class="wiki-footer-bottom">
-        <span>Iniciativa académica independiente no oficial · Basada en documentación pública UdeA</span>
-        <nav aria-label="Legal">
-          <a href="/Wiki/legal/politicas-y-aclaraciones/">Políticas</a>
-          <a href="/Wiki/legal/terminos/">Términos</a>
-          <a href="/Wiki/legal/privacidad/">Privacidad</a>
-          <a href="/Wiki/legal/licencias/">Licencias</a>
-        </nav>
+    <div class="wiki-footer-shell">
+      <div class="wiki-footer-inner">
+        <div class="wiki-footer-top">
+          <div class="wiki-footer-brand">
+            <img src="/Wiki/favicon.svg" alt="Wiki SIIU" width="26" height="26" />
+            <span>Wiki SIIU — Universidad de Antioquia</span>
+          </div>
+          <a class="wiki-footer-top-btn" href="#_top">Volver arriba ↑</a>
+        </div>
+
+        <div class="wiki-footer-cols">
+          <div>
+            <h3>Aprende la UdeA</h3>
+            <p>Guía comunitaria independiente para entender cómo funciona la Universidad y gestionar proyectos en el SIIU.</p>
+            <a href="/Wiki/conoce-udea/">Explorar guía conceptual →</a>
+          </div>
+          <div>
+            <h3>Búsqueda inteligente</h3>
+            <p>Encuentra trámites, normas, grupos, comités y circulares al instante filtrando por capa, tipo y unidad.</p>
+            <a href="/Wiki/buscar/">Abrir búsqueda con filtros →</a>
+          </div>
+          <div>
+            <h3>Enlaces oficiales</h3>
+            <ul>
+              <li><a href="https://www.udea.edu.co/" target="_blank" rel="noopener noreferrer">Portal Universidad de Antioquia</a></li>
+              <li><a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/investigacion" target="_blank" rel="noopener noreferrer">Vicerrectoría de Investigación</a></li>
+              <li><a href="/Wiki/03_guias_rapidas_cheat_sheets/catalogo_formatos_oficiales/">Catálogo de formatos</a></li>
+              <li><a href="https://github.com/Colors-svg/Wiki" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wiki-footer-bottom">
+          <span>Iniciativa académica independiente no oficial · Basada en documentación pública UdeA</span>
+          <nav aria-label="Legal">
+            <a href="/Wiki/legal/politicas-y-aclaraciones/">Políticas</a>
+            <a href="/Wiki/legal/terminos/">Términos</a>
+            <a href="/Wiki/legal/privacidad/">Privacidad</a>
+            <a href="/Wiki/legal/licencias/">Licencias</a>
+          </nav>
+        </div>
       </div>
     </div>
   </div>
