@@ -1,77 +1,73 @@
-# CONTEXTO DEL PROYECTO PARA AGENTES IA
+# CONTEXTO DEL PROYECTO PARA AGENTES IA — WIKI SIIU v3 (ASTRO STARLIGHT)
 
-Este documento condensa la arquitectura real, convenciones operativas y reglas técnicas del repositorio **Wiki SIIU**, permitiendo que cualquier agente IA retome el trabajo con contexto preciso.
-
----
-
-## 1. Identidad y Misión del Proyecto
-
-- **Entidad:** Universidad de Antioquia (UdeA) — Comunidad Universitaria (iniciativa académica independiente no oficial basada en documentación pública de la Vicerrectoría de Investigación).
-- **Objeto:** Plataforma de documentación técnica, operativa y jurídica del **Sistema de Información para la Investigación Universitaria (SIIU)**.
-- **Repositorio Oficial:** `https://github.com/Colors-svg/Wiki`
-- **Sitio Público en Vivo (GitHub Pages):** `https://colors-svg.github.io/Wiki/`
-- **Diseño de Marca Oficial:** Sistema editorial limpio v2 basado en **Paleta-Udea** (`https://github.com/Colors-svg/Paleta-Udea`):
-  - Verde Bosque Institucional: `#026937` (claro, color de marca y enlaces)
-  - Verde Follaje Vivo: `#35944b` / `#4ebf6d` (oscuro, alto contraste AA)
-  - Verde Lima Acento: `#8dc63f` y Turquesa Caribe: `#3ebdac` (diagramas Mermaid y acentos secundarios)
-  - Modo claro (`default`) por defecto para lectura académica prolongada, con toggle a modo oscuro (`slate`).
+Este documento describe la arquitectura actual del repositorio **Wiki SIIU** tras la migración de MkDocs Material a **Astro Starlight + Pagefind**.
 
 ---
 
-## 2. Arquitectura de Carpetas Real
+## 1. Identidad y Stack Actual
+
+- **Entidad:** Universidad de Antioquia (UdeA) — iniciativa académica independiente basada en documentación pública de la Vicerrectoría de Investigación.
+- **Repositorio:** `https://github.com/Colors-svg/Wiki`
+- **Sitio en vivo (GitHub Pages):** `https://colors-svg.github.io/Wiki/`
+- **Motor:** **Astro 5 + Starlight + Pagefind** (búsqueda local WASM con filtros por facetas).
+- **Diseño:** Sistema editorial **Paleta-Udea** (`#026937` claro / `#4ebf6d` oscuro, `#8dc63f` lima, `#3ebdac` turquesa).
+- **Diagramas:** **0 KB de Mermaid JS en el navegador.** Los flujos lineales usan steppers HTML/CSS nativos (`.wiki-stepper`) y los diagramas complejos están pre-renderizados en SVGs estáticos duales (`public/diagrams/*-{light,dark}.svg`).
+
+---
+
+## 2. Arquitectura de Carpetas
 
 ```text
-├── docs/                                # Directorio raíz para MkDocs Material (185 archivos .md)
-│   ├── index.md                         # Portada con tarjetas de tarea y dominio
-│   ├── inicio-rapido.md                 # Recorrido guiado de 5 minutos
-│   ├── faq.md                           # Preguntas frecuentes
-│   ├── 00_INICIO_Y_MOCS/                # 5 Mapas de Contenido (MOCs temáticos)
-│   ├── 01_ROLES/                        # 5 manuales operativos por rol y gobernanza
-│   ├── 02_PROCESOS_CLAVE/               # 9 flujos paso a paso del ciclo de vida
-│   ├── 03_GUIAS_RAPIDAS_CHEAT_SHEETS/   # 4 fichas rápidas, reglas de oro y formatos
-│   ├── 04_GLOSARIO_Y_CONCEPTOS/         # Glosario canónico y catálogo de 31 documentos
-│   ├── 05_MARCO_NORMATIVO/              # 21 síntesis didácticas del marco normativo UdeA
-│   ├── 06_CIENCIAS_ECONOMICAS_CIC/      # Ecosistema FCE/CIC: grupos/, semilleros/, publicaciones/, comites/
-│   ├── 07_INVESTIGACION_CENTRAL_UDEA/   # Portal VRI/CODI: cronograma 2026, formatos, 66 circulares, ética, acceso abierto
-│   ├── archivo_maestro/                 # Transcripciones 1 a 1 de 31 guías/instructivos + TR-CODI-833 + índice
-│   │   └── legalidad/                   # Transcripciones 1 a 1 de las 21 normas institucionales
-│   ├── legal/                           # 6 páginas legales del sitio comunitario
-│   ├── assets/                          # Logotipos SVG (verde/blanco/favicon), footer-3d-udea.svg y figuras/
-│   │   └── figuras/                     # 863 capturas reales extraídas de los PDFs
-│   ├── javascripts/                     # mermaid-init.js (lazy-load), diagram-zoom.js, site-logo.js, vendor/mermaid.min.js
-│   └── stylesheets/extra.css            # Sistema editorial v2 (tokens en 2 capas, rem, claro/oscuro AA)
-│
-├── overrides/                           # main.html (fuentes Inter/JetBrains + prev/next) y partials/footer.html
-├── fuentes_scrapeo/                     # Espejo archivístico canónico del scrapeo institucional
-├── archivo_maestro/                     # Espejo raíz de preservación archivística
-├── fuentes_pdf/                         # PDFs originales de la Vicerrectoría
-├── Legalidad/                           # PDFs originales de Acuerdos Superiores y Resoluciones
-├── scripts/                             # Scripts de automatización y validación en Python
-├── mkdocs.yml                           # Configuración MkDocs Material (5 pestañas superiores)
-└── README.md                            # Portada del repositorio en GitHub
+├── astro.config.mjs                 # Configuración Starlight, sidebar 3 capas y Pagefind
+├── package.json                     # Scripts: dev, build, preview, diagrams
+├── tsconfig.json                    # TypeScript strict
+├── src/
+│   ├── content.config.ts            # Schema Zod (capa, tipo, unidad, audiencia, estado, fuente_url)
+│   ├── content/docs/                # 197 páginas Markdown en 3 capas de conocimiento
+│   │   ├── index.md                 # Portada (3 capas + acceso rápido a /buscar/)
+│   │   ├── conoce-udea.md           # Mapa conceptual para aprender cómo funciona la UdeA
+│   │   ├── inicio-rapido.md         # Onboarding 5 min con stepper nativo de 6 pasos
+│   │   ├── facultad-fce/            # 11 páginas FCE integradas desde fuentes_scrapeo/
+│   │   ├── 00_inicio_y_mocs/        # Mapas de contenido (MOC)
+│   │   ├── 01_roles/                # Manuales operativos por perfil
+│   │   ├── 02_procesos_clave/       # 9 procesos del ciclo de vida SIIU
+│   │   ├── 03_guias_rapidas_cheat_sheets/
+│   │   ├── 04_glosario_y_conceptos/
+│   │   ├── 05_marco_normativo/      # 21 fichas didácticas
+│   │   ├── 06_ciencias_economicas_cic/ # CIC, 9 grupos/, 20 comités/, semilleros/, publicaciones/
+│   │   ├── 07_investigacion_central_udea/ # VRI/CODI, 66 circulares, formatos, ética, acceso abierto
+│   │   ├── archivo_maestro/         # Transcripciones fieles VI-GU, VI-IN y legalidad/ (peso 0.25)
+│   │   └── legal/                   # Páginas legales del sitio
+│   ├── components/
+│   │   ├── MarkdownContent.astro    # Inyecta data-pagefind-filter y barra de metadatos
+│   │   └── Footer.astro             # Footer con arte único (montañas Valle de Aburrá, aves y red)
+│   ├── pages/
+│   │   └── buscar.astro             # Búsqueda avanzada Pagefind con filtros interactivos
+│   ├── assets/                      # Logo placeholder moderno (logo-light.svg / logo-dark.svg)
+│   └── styles/custom.css            # Tema editorial Paleta-Udea, steppers, callouts y lightbox
+├── public/
+│   ├── art/                         # udea-horizonte-{light,dark}.svg (arte reemplazable por Artcraft)
+│   ├── diagrams/                    # 100 SVGs estáticos pre-renderizados (50 diagramas x 2 temas)
+│   ├── figuras/                     # 863 capturas PNG extraídas de los PDFs oficiales
+│   ├── scripts/diagram-lightbox.js  # Lightbox ultraligero (< 2 KB)
+│   └── favicon.svg
+├── scripts/
+│   ├── migrate_to_starlight.py      # Migrador reproducible docs/ + fuentes_scrapeo/ -> src/content/docs/
+│   └── prerender_diagrams.py        # Pre-renderizador Mermaid -> SVGs estáticos claro/oscuro
+├── .github/workflows/pages.yml      # Build Astro + Pagefind y despliegue automático a GitHub Pages
+└── fuentes_pdf/ · Legalidad/ · fuentes_scrapeo/  # Fuentes originales preservadas
 ```
 
 ---
 
-## 3. Navegación Superior (`navigation.tabs` — 5 Pestañas)
+## 3. Reglas para Agentes
 
-1. **Inicio:** Portada, Inicio rápido (5 min), FAQ y Mapas de contenido (`MOC_*`).
-2. **Guía SIIU:** Roles y gobernanza, Procesos clave, Guías rápidas, Glosario y catálogo.
-3. **Normativa:** `MOC_Marco_Normativo` + 21 fichas organizadas en *Estatutos y organización*, *Finanzas y contratación*, y *Propiedad intelectual, ética y SIIU*.
-4. **Ecosistema UdeA:** *Investigación central (VRI/CODI)* y *Ciencias Económicas (CIC)* (incluyendo `grupos/` individuales, `semilleros/`, `publicaciones/` y `comites/`).
-5. **Archivo Fuente:** Transcripciones fieles `VI-GU`/`VI-IN` + `TR-CODI-833`, normativa fiel `LEG-*`, enlaces a PDFs en GitHub e Información legal del sitio.
-
----
-
-## 4. Reglas Técnicas para Agentes
-
-- **Sintaxis de Callouts:** Usar admonitions nativos de MkDocs Material (`!!! note`, `!!! info`, `!!! tip`, `!!! warning`, `!!! danger`) con sangría de 4 espacios.
-- **Diagramas Mermaid:** NO agregar `classDef` ni `style` con colores fijos en los bloques Mermaid. `docs/javascripts/mermaid-init.js` aplica automáticamente la paleta dual claro/oscuro y carga `vendor/mermaid.min.js` (3.5 MB) bajo demanda solo en páginas con diagramas.
-- **CSS (`docs/stylesheets/extra.css`):** Usar exclusivamente `rem`/`em`/`clamp()` para `font-size`, tokens `--wiki-*` definidos por esquema (`default`/`slate`) y evitar `!important`.
-- **Logos:** `docs/javascripts/site-logo.js` sincroniza automáticamente `.md-logo img` y `img.wiki-logo-adaptive` (header y footer) entre `logo-udea.svg` (claro) y `logo-udea-blanco.svg` (oscuro).
-- **Navegación e Integridad:** Todo archivo nuevo en `docs/` debe agregarse en `nav:` de `mkdocs.yml`. Verificar siempre con build estricto.
-- **Comandos de Verificación y Despliegue:**
-  - Build estricto: `uv run --python 3.12 --with mkdocs-material mkdocs build --strict`
-  - Validación de diagramas: `python3 scripts/validate_diagrams.py` (requiere Playwright y `site/`)
-  - Revisión de encoding: `python3 scripts/check_encoding.py`
-  - Deploy a GitHub Pages: `uv run --python 3.12 --with mkdocs-material mkdocs gh-deploy --force`
+- **Frontmatter obligatorio** en páginas nuevas de `src/content/docs/`: `title`, `capa` (`Aprender` | `Operar` | `Normativa` | `Ecosistema` | `Archivo Fuente` | `Legal`), `tipo`, `unidad`, `audiencia`, `estado`.
+- **No agregar Mermaid en runtime.** Usar `.wiki-stepper` (HTML/CSS nativo) para procesos lineales o `scripts/prerender_diagrams.py` para diagramas complejos pre-renderizados.
+- **Cómo reemplazar logo y arte:**
+  - Logo: sustituir `src/assets/logo-light.svg`, `src/assets/logo-dark.svg` y `public/favicon.svg`.
+  - Arte de horizonte: sustituir `public/art/udea-horizonte-light.svg` y `public/art/udea-horizonte-dark.svg`.
+- **Comandos:**
+  - Desarrollo: `npm run dev`
+  - Build + Pagefind: `npm run build`
+  - Pre-renderizar diagramas: `npm run diagrams`

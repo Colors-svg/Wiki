@@ -36,4 +36,6 @@ __pycache__/
 *$py.class
 
 site/
-
+node_modules/
+dist/
+.astro/

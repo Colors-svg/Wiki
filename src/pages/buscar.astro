@@ -1,0 +1,67 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Búsqueda con filtros',
+    description: 'Encuentra guías, trámites del SIIU, normas, grupos de investigación y documentos oficiales filtrando por capa, tipo, unidad o perfil.',
+    tableOfContents: false,
+  }}
+>
+  <p>
+    Busca en toda la base de conocimiento con <strong>Pagefind</strong> (motor local en WebAssembly, sin servidor).
+    Usa el panel de filtros para acotar resultados por <strong>Capa</strong>, <strong>Tipo</strong>, <strong>Unidad</strong> o <strong>Audiencia</strong>.
+  </p>
+
+  <div class="wiki-pill-row" id="wiki-quick-queries">
+    <button type="button" class="wiki-pill" data-q="prórroga">prórroga</button>
+    <button type="button" class="wiki-pill" data-q="CDP CRP">CDP / CRP</button>
+    <button type="button" class="wiki-pill" data-q="joven investigador">joven investigador</button>
+    <button type="button" class="wiki-pill" data-q="matrícula">matrícula</button>
+    <button type="button" class="wiki-pill" data-q="CODI">CODI</button>
+    <button type="button" class="wiki-pill" data-q="acceso abierto">acceso abierto</button>
+    <button type="button" class="wiki-pill" data-q="ORCID">ORCID</button>
+  </div>
+
+  <div id="wiki-pagefind" class="wiki-search-page" data-pagefind-ignore></div>
+
+  <link rel="stylesheet" href="/Wiki/pagefind/pagefind-ui.css" />
+  <script is:inline src="/Wiki/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.PagefindUI !== 'function') {
+        const host = document.getElementById('wiki-pagefind');
+        if (host) {
+          host.innerHTML = '<p>El índice de búsqueda con filtros se genera al compilar el sitio (<code>npm run build</code>).</p>';
+        }
+        return;
+      }
+      const ui = new window.PagefindUI({
+        element: '#wiki-pagefind',
+        bundlePath: '/Wiki/pagefind/',
+        showSubResults: true,
+        showImages: false,
+        excerptLength: 24,
+        openFilters: ['Capa', 'Tipo'],
+        translations: {
+          placeholder: 'Ej. prórroga, aval, CODI, AS 466, semillero...',
+          clear_search: 'Limpiar',
+          load_more: 'Ver más resultados',
+          search_label: 'Buscar en Wiki SIIU',
+          filters_label: 'Filtros',
+          zero_results: 'No se encontraron resultados para "[SEARCH_TERM]"',
+          many_results: '[COUNT] resultados para "[SEARCH_TERM]"',
+          one_result: '1 resultado para "[SEARCH_TERM]"',
+          searching: 'Buscando "[SEARCH_TERM]"...',
+        },
+      });
+      document.querySelectorAll('#wiki-quick-queries button[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-q') || '';
+          ui.triggerSearch(q);
+        });
+      });
+    });
+  </script>
+</StarlightPage>

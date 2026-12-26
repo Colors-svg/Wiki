@@ -1,0 +1,39 @@
+---
+title: Comité de Egresados
+fuente_url: https://www.udea.edu.co/wps/portal/udea/web/inicio/unidades-academicas/ciencias-economicas/acerca-facultad/consejos-comites/Contenido/asMenuLateral/comite-egresados
+capa: Ecosistema
+tipo: Comité FCE
+unidad: FCE-CIC
+audiencia:
+- docente
+- estudiante
+- investigador
+estado: vigente
+pagefind_weight: 1.1
+---
+
+## Resumen Ejecutivo
+Órgano de gobierno y gestión académica-administrativa de la Facultad de Ciencias Económicas. 
+
+**Período Vigente:** No especificado
+
+## Contenido Principal
+### Conformación y Miembros del Comité
+
+| Integrante | Rol / Cargo / Representación | Correo Electrónico Institucional |
+| --- | --- | --- |
+| **Martha Osorio** | Representante del Departamento de Ciencias Contables | `Sin correo específico` |
+| **Fredy Alonso Arango Cuartas** | Representante de los estudiantes y de los egresados | `Sin correo específico` |
+| **Alejandra Castaño** | Representante del Departamento de Administración | `Sin correo específico` |
+| **Claudia Medina** | Representante del Departamento de Economía | `Sin correo específico` |
+| **Daniel Cardona Valencia** | Coordinador de Extensión y del comité | `Sin correo específico` |
+
+## Puntos de Contacto y Referencias
+### Contacto
+- Ubicación: Ciudad Universitaria Calle 67 No. 53-108, Bloque 13
+- Decanatura / Secretaría de Comités: Bloque 13-114
+- Conmutador: (+57-604) 219 5800 / 219 5801
+- Correo Decanatura: decaeconomicas@udea.edu.co
+
+### Enlaces clave
+- [Página oficial de origen](https://www.udea.edu.co/wps/portal/udea/web/inicio/unidades-academicas/ciencias-economicas/acerca-facultad/consejos-comites/Contenido/asMenuLateral/comite-egresados)

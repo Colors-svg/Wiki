@@ -1,0 +1,38 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+const entry = Astro.locals.starlightRoute.entry;
+const data = entry.data as Record<string, any>;
+
+const capa = data.capa;
+const tipo = data.tipo;
+const unidad = data.unidad;
+const audiencia: string[] = Array.isArray(data.audiencia) ? data.audiencia : [];
+const weight = typeof data.pagefind_weight === 'number' ? String(data.pagefind_weight) : undefined;
+const showMeta = capa && entry.id !== '' && entry.id !== 'index';
+---
+
+<div
+  class="wiki-article-wrap"
+  data-pagefind-body
+  data-pagefind-weight={weight}
+>
+  {capa && <span hidden data-pagefind-filter="Capa">{capa}</span>}
+  {tipo && <span hidden data-pagefind-filter="Tipo">{tipo}</span>}
+  {unidad && <span hidden data-pagefind-filter="Unidad">{unidad}</span>}
+  {audiencia.map((a) => (
+    <span hidden data-pagefind-filter="Audiencia">{a}</span>
+  ))}
+
+  {showMeta && (
+    <div class="wiki-meta-strip" data-pagefind-ignore>
+      <span class="wiki-meta-badge wiki-meta-badge--capa">{capa}</span>
+      {tipo && <span class="wiki-meta-badge">{tipo}</span>}
+      {unidad && <span class="wiki-meta-badge">{unidad}</span>}
+      {data.estado === 'historico' && (
+        <span class="wiki-meta-badge wiki-meta-badge--hist">Histórico</span>
+      )}
+    </div>
+  )}
+
+  <Default {...Astro.props}><slot /></Default>
+</div>

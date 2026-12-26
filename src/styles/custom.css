@@ -1,0 +1,593 @@
+/* ==========================================================================
+   WIKI SIIU — ASTRO STARLIGHT · SISTEMA EDITORIAL PALETA-UDEA v3
+   Ultra-rápido, cero Mermaid en cliente, WCAG AA en claro y oscuro.
+   ========================================================================== */
+
+:root {
+  --sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Paleta Institucional UdeA (claro) */
+  --udea-forest: #026937;
+  --udea-forest-dark: #014f2a;
+  --udea-leaf: #35944b;
+  --udea-leaf-bright: #4ebf6d;
+  --udea-lime: #8dc63f;
+  --udea-teal: #3ebdac;
+
+  /* Tokens Starlight (modo oscuro por defecto de Starlight — se ajusta abajo con data-theme) */
+  --sl-content-width: 56rem;
+  --sl-sidebar-width: 17.25rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --sl-color-accent-low: #e4f2ea;
+  --sl-color-accent: #026937;
+  --sl-color-accent-high: #014725;
+  --sl-color-white: #17211c;
+  --sl-color-gray-1: #233029;
+  --sl-color-gray-2: #415249;
+  --sl-color-gray-3: #5f7066;
+  --sl-color-gray-4: #8d9e94;
+  --sl-color-gray-5: #d2dcd6;
+  --sl-color-gray-6: #f2f6f4;
+  --sl-color-gray-7: #f8faf9;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #f8faf9;
+  --sl-color-bg-sidebar: #f8faf9;
+  --sl-color-hairline: #dde5e0;
+  --sl-color-hairline-light: #e8eeea;
+  --wiki-card-bg: #ffffff;
+  --wiki-card-hover: #f6faf7;
+  --wiki-soft: rgba(2, 105, 55, 0.08);
+  --wiki-brand: #026937;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --sl-color-accent-low: #102b1c;
+  --sl-color-accent: #4ebf6d;
+  --sl-color-accent-high: #b8ecc6;
+  --sl-color-white: #e7efe9;
+  --sl-color-gray-1: #d0ddd4;
+  --sl-color-gray-2: #a5b8ac;
+  --sl-color-gray-3: #7f9487;
+  --sl-color-gray-4: #4d6055;
+  --sl-color-gray-5: #293830;
+  --sl-color-gray-6: #131c18;
+  --sl-color-gray-7: #0e1512;
+  --sl-color-black: #0a100d;
+  --sl-color-bg: #0c1210;
+  --sl-color-bg-nav: #0f1714;
+  --sl-color-bg-sidebar: #0e1512;
+  --sl-color-hairline: #213029;
+  --sl-color-hairline-light: #19251f;
+  --wiki-card-bg: #111a16;
+  --wiki-card-hover: #15221c;
+  --wiki-soft: rgba(78, 191, 109, 0.14);
+  --wiki-brand: #4ebf6d;
+}
+
+/* Cabecera y tipografía pulida */
+.site-title {
+  gap: 0.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-title img {
+  height: 1.95rem;
+  width: 1.95rem;
+}
+
+.sl-markdown-content {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.sl-markdown-content :is(p, li) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content a {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content img {
+  border-radius: 0.45rem;
+  border: 1px solid var(--sl-color-hairline);
+}
+
+/* Callouts editoriales sobrios (elimina morado/azul saturado por defecto de Starlight) */
+.starlight-aside {
+  border-radius: 0.5rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-inline-start-width: 3px;
+}
+
+:root[data-theme='light'] .starlight-aside--tip {
+  background-color: #f1f8f4;
+  border-inline-start-color: #026937;
+  --sl-color-asides-text-accent: #026937;
+}
+
+:root[data-theme='dark'] .starlight-aside--tip {
+  background-color: rgba(78, 191, 109, 0.08);
+  border-inline-start-color: #4ebf6d;
+  --sl-color-asides-text-accent: #5dd17d;
+}
+
+:root[data-theme='light'] .starlight-aside--note {
+  background-color: #f2f7f7;
+  border-inline-start-color: #1f7a70;
+  --sl-color-asides-text-accent: #145e56;
+}
+
+:root[data-theme='dark'] .starlight-aside--note {
+  background-color: rgba(62, 189, 172, 0.08);
+  border-inline-start-color: #3ebdac;
+  --sl-color-asides-text-accent: #5fd1c2;
+}
+
+:root[data-theme='light'] .starlight-aside--caution {
+  background-color: #fdf8ef;
+  border-inline-start-color: #a66200;
+  --sl-color-asides-text-accent: #8a5100;
+}
+
+:root[data-theme='dark'] .starlight-aside--caution {
+  background-color: rgba(227, 179, 65, 0.09);
+  border-inline-start-color: #e3b341;
+  --sl-color-asides-text-accent: #edc764;
+}
+
+:root[data-theme='light'] .starlight-aside--danger {
+  background-color: #fef3f2;
+  border-inline-start-color: #b42318;
+  --sl-color-asides-text-accent: #912018;
+}
+
+:root[data-theme='dark'] .starlight-aside--danger {
+  background-color: rgba(248, 81, 73, 0.09);
+  border-inline-start-color: #ff7b72;
+  --sl-color-asides-text-accent: #ff948d;
+}
+
+/* Barra superior de metadatos de aprendizaje */
+.wiki-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.wiki-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background-color: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline);
+  color: var(--sl-color-gray-2);
+}
+
+.wiki-meta-badge--capa {
+  background-color: var(--wiki-soft);
+  border-color: color-mix(in oklab, var(--wiki-brand) 30%, transparent);
+  color: var(--wiki-brand);
+}
+
+.wiki-meta-badge--hist {
+  opacity: 0.85;
+}
+
+/* Tarjetas editoriales reutilizables */
+.wiki-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.85rem;
+  margin: 1.15rem 0 1.6rem;
+}
+
+.wiki-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background-color: var(--wiki-card-bg);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.65rem;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.wiki-card:hover {
+  border-color: var(--wiki-brand);
+  background-color: var(--wiki-card-hover);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.wiki-card__meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--wiki-brand);
+}
+
+.wiki-card__title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--sl-color-white);
+}
+
+.wiki-card:hover .wiki-card__title {
+  color: var(--wiki-brand);
+}
+
+.wiki-card__desc {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--sl-color-gray-2);
+  margin: 0;
+}
+
+.wiki-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.4rem;
+}
+
+.wiki-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 999px;
+  background-color: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline);
+  color: var(--sl-color-gray-1);
+  text-decoration: none;
+  transition: border-color 130ms ease, color 130ms ease;
+}
+
+.wiki-pill:hover {
+  border-color: var(--wiki-brand);
+  color: var(--wiki-brand);
+  text-decoration: none;
+}
+
+/* Stepper HTML/CSS nativo (reemplaza Mermaid en procesos lineales — 0 ms, 0 JS) */
+.wiki-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.7rem;
+  margin: 1.25rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-stepper__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 0.9rem;
+  margin: 0;
+  background-color: var(--wiki-card-bg);
+  border: 1px solid var(--sl-color-hairline);
+  border-top: 3px solid var(--wiki-brand);
+  border-radius: 0.55rem;
+}
+
+.wiki-stepper__num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--wiki-brand);
+}
+
+.wiki-stepper__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sl-color-white);
+}
+
+.wiki-stepper__desc {
+  font-size: 0.79rem;
+  line-height: 1.42;
+  color: var(--sl-color-gray-2);
+}
+
+/* Diagramas SVG estáticos pre-renderizados (0 KB Mermaid JS) */
+.wiki-diagram-static {
+  position: relative;
+  margin: 1.35rem 0;
+  padding: 2.35rem 1rem 1.15rem;
+  background-color: var(--sl-color-gray-7);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.6rem;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.wiki-diagram-static img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border: none;
+  border-radius: 0;
+}
+
+:root[data-theme='light'] .wiki-diagram-static .wiki-diag-dark,
+:root[data-theme='dark'] .wiki-diagram-static .wiki-diag-light {
+  display: none;
+}
+
+.wiki-diagram-zoom {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.55rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--sl-color-gray-2);
+  background-color: var(--sl-color-bg);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.wiki-diagram-zoom:hover {
+  border-color: var(--wiki-brand);
+  color: var(--wiki-brand);
+}
+
+/* Modal Lightbox */
+dialog.wiki-lightbox {
+  max-width: 94vw;
+  max-height: 92vh;
+  width: 1120px;
+  padding: 0;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.7rem;
+  background-color: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+dialog.wiki-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.wiki-lightbox__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  background-color: var(--sl-color-gray-6);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.wiki-lightbox__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.wiki-lightbox__actions button {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.35rem;
+  background-color: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.wiki-lightbox__actions button:hover {
+  border-color: var(--wiki-brand);
+  color: var(--wiki-brand);
+}
+
+.wiki-lightbox__zoom {
+  min-width: 3rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-2);
+}
+
+.wiki-lightbox__stage {
+  padding: 1.5rem;
+  overflow: auto;
+  max-height: calc(92vh - 3.5rem);
+  text-align: center;
+}
+
+.wiki-lightbox__stage img {
+  transform-origin: top center;
+  transition: transform 120ms ease;
+  max-width: 100%;
+  height: auto;
+  border: none;
+}
+
+/* Footer con arte único UdeA (montañas, aves, red de conocimiento) */
+.wiki-footer {
+  flex-direction: column;
+  gap: 0;
+  margin-top: 3rem;
+}
+
+.wiki-footer-meta {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.wiki-footer-art {
+  width: 100%;
+  margin-top: 2rem;
+  overflow: hidden;
+  line-height: 0;
+  border-bottom: 2px solid var(--wiki-brand);
+}
+
+.wiki-footer-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+:root[data-theme='light'] .wiki-art-dark,
+:root[data-theme='dark'] .wiki-art-light {
+  display: none;
+}
+
+.wiki-footer-shell {
+  width: 100%;
+  background-color: var(--sl-color-gray-6);
+  padding: 1.75rem 1.25rem 1.25rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.wiki-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-size: 0.84rem;
+  color: var(--sl-color-gray-2);
+}
+
+.wiki-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.wiki-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.wiki-footer-top-btn {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.4rem;
+  background-color: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.wiki-footer-top-btn:hover {
+  border-color: var(--wiki-brand);
+  color: var(--wiki-brand);
+}
+
+.wiki-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.wiki-footer-cols h3 {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  margin: 0 0 0.45rem;
+}
+
+.wiki-footer-cols p {
+  margin: 0 0 0.65rem;
+  line-height: 1.52;
+}
+
+.wiki-footer-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.wiki-footer-cols a {
+  color: var(--wiki-brand);
+  text-decoration: none;
+}
+
+.wiki-footer-cols a:hover {
+  text-decoration: underline;
+}
+
+.wiki-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+}
+
+.wiki-footer-bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.wiki-footer-bottom a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+
+.wiki-footer-bottom a:hover {
+  color: var(--wiki-brand);
+  text-decoration: underline;
+}
+
+/* Página de búsqueda con filtros Pagefind */
+.wiki-search-page {
+  --pagefind-ui-scale: 0.92;
+  --pagefind-ui-primary: var(--wiki-brand);
+  --pagefind-ui-text: var(--sl-color-white);
+  --pagefind-ui-background: var(--sl-color-bg);
+  --pagefind-ui-border: var(--sl-color-hairline);
+  --pagefind-ui-tag: var(--wiki-soft);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0.5rem;
+  --pagefind-ui-font: var(--sl-font);
+  margin-top: 1rem;
+}
