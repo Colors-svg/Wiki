@@ -9,22 +9,19 @@ Para ilustrar cómo opera en la práctica un Centro de Investigación dentro del
 
 ```mermaid
 flowchart TD
-    classDef centro fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF;
-    classDef unidad fill:#0E7774,stroke:#3EBDAC,stroke-width:1.5px,color:#FFFFFF;
-    classDef prod fill:#137598,stroke:#8DC63F,stroke-width:1.5px,color:#FFFFFF;
 
-    CIC["<b>Centro de Investigaciones y Consultorías (CIC)</b><br/>Acuerdo de Facultad 86 de 2006 — Bloque 13"]:::centro
+    CIC["<b>Centro de Investigaciones y Consultorías (CIC)</b><br/>Acuerdo de Facultad 86 de 2006 — Bloque 13"]
 
-    UP["<b>Unidad de Apoyo de Proyectos</b><br/>Guías de Investigación y Consultoría en SIIU"]:::unidad
-    GRUPOS["<b>9 Grupos Categorizados MinCiencias</b><br/>8 Categoría A + 1 Categoría A1"]:::unidad
-    CONS["<b>Portafolio de Asesorías y Consultorías</b><br/>Extensión y Transferencia Especializada"]:::unidad
+    UP["<b>Unidad de Apoyo de Proyectos</b><br/>Guías de Investigación y Consultoría en SIIU"]
+    GRUPOS["<b>9 Grupos Categorizados MinCiencias</b><br/>8 Categoría A + 1 Categoría A1"]
+    CONS["<b>Portafolio de Asesorías y Consultorías</b><br/>Extensión y Transferencia Especializada"]
 
     CIC --> UP
     CIC --> GRUPOS
     CIC --> CONS
 
-    GRUPOS -. "Formación temprana" .-> SEM["<b>Semilleros de Investigación</b><br/>SIFI, GESTOR, Imark, SILES, Ángelo, entre otros"]:::prod
-    GRUPOS -. "Divulgación indexada" .-> REV["<b>Revistas y Borradores FCE</b><br/>Lecturas de Economía, Contaduría, Perfil de Coyuntura"]:::prod
+    GRUPOS -. "Formación temprana" .-> SEM["<b>Semilleros de Investigación</b><br/>SIFI, GESTOR, Imark, SILES, Ángelo, entre otros"]
+    GRUPOS -. "Divulgación indexada" .-> REV["<b>Revistas y Borradores FCE</b><br/>Lecturas de Economía, Contaduría, Perfil de Coyuntura"]
 ```
 
 ---

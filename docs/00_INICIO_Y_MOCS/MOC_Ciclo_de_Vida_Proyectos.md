@@ -32,11 +32,11 @@ En esta fase, el Investigador Principal (IP) estructura la propuesta técnica, m
 - **Primer Proyecto de un Investigador:** Proceso especial que incluye el registro del perfil académico inicial en el sistema.  
   Guía de referencia: [VI-GU-17](../archivo_maestro/VI-GU-17.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#primer-proyecto)
 - **Proyectos Inscritos con Financiación Externa:** Proyectos con aval de entes externos (Minciencias, Regalías, Cooperación Internacional, Empresas).  
-  Guía de referencia: [VI-GU-18](../archivo_maestro/VI-GU-18.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#proyectos-inscritos)
+  Guía de referencia: [VI-GU-18](../archivo_maestro/VI-GU-18.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#proyectos-inscritos-financiacion-externa)
 - **Uso del Editor de Texto Enriquecido:** Directrices para tablas, fórmulas y formato libre de errores.  
-  Guía de referencia: [VI-GU-25](../archivo_maestro/VI-GU-25.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#editor-ckeditor)
+  Guía de referencia: [VI-GU-25](../archivo_maestro/VI-GU-25.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#3-editor-de-texto-ckeditor-en-siiu)
 - **Información Complementaria Obligatoria:** ODS, Misión de Sabios, Agendas Regionales G8 y Caracterización Socioeconómica.  
-  Guía de referencia: [VI-GU-16](../archivo_maestro/VI-GU-16.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#informacion-complementaria)
+  Guía de referencia: [VI-GU-16](../archivo_maestro/VI-GU-16.md) | Síntesis: [Matricula Proyectos](../02_PROCESOS_CLAVE/Matricula_Proyectos.md#pestana-6-informacion-complementaria)
 
 ---
 
@@ -45,13 +45,13 @@ En esta fase, el Investigador Principal (IP) estructura la propuesta técnica, m
 El proyecto enviado por el investigador entra al flujo de evaluación del Centro de Investigación y de la Vicerrectoría.
 
 - **Evaluación Técnica Formal del Centro:** Verificación de condiciones habilitantes y requisitos de convocatoria.  
-  Guía de referencia: [VI-GU-08](../archivo_maestro/VI-GU-08.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#evaluacion-tecnica-de-centro)
+  Guía de referencia: [VI-GU-08](../archivo_maestro/VI-GU-08.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#1-evaluacion-tecnica-de-centro)
 - **Devolución de Proyecto para Ajustes (Solicitada por el Centro):** El Centro habilita secciones específicas y fija fecha límite.  
-  Instructivo de referencia: [VI-IN-12](../archivo_maestro/VI-IN-12.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#devolucion-para-ajustes)
+  Instructivo de referencia: [VI-IN-12](../archivo_maestro/VI-IN-12.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#2-devolucion-para-ajustes-rol-centro)
 - **Actualización por el Investigador del Proyecto Devuelto:** El IP corrige las secciones habilitadas y reenvía al Centro.  
-  Instructivo de referencia: [VI-IN-05](../archivo_maestro/VI-IN-05.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#subsanacion-y-ajustes-de-proyectos-devueltos)
+  Instructivo de referencia: [VI-IN-05](../archivo_maestro/VI-IN-05.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#3-subsanacion-y-ajustes-de-proyectos-devueltos-rol-investigador)
 - **Asignación de Evaluadores Pares:** Parametrización y asignación de pares ciegos o jurados.  
-  Guía de referencia: [VI-GU-06](../archivo_maestro/VI-GU-06.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#asignacion-evaluadores)
+  Guía de referencia: [VI-GU-06](../archivo_maestro/VI-GU-06.md) | Síntesis: [Evaluacion y Aval](../02_PROCESOS_CLAVE/Evaluacion_y_Aval.md#4-asignacion-de-evaluadores-pares)
 
 ---
 
@@ -77,11 +77,11 @@ Durante el desarrollo de la investigación, surgen necesidades de ajuste operaci
   - Prórroga de Ejecución (proyecto en estado *En ejecución*).  
   Guía de referencia: [VI-GU-23](../archivo_maestro/VI-GU-23.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#prorroga-de-proyecto)
 - **Modificaciones Presupuestales / Cambio de Rubro:** Creación de subrubros y traslados de saldos mayores a \$0.  
-  Guía de referencia: [VI-GU-20](../archivo_maestro/VI-GU-20.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#cambio-de-rubro)
+  Guía de referencia: [VI-GU-20](../archivo_maestro/VI-GU-20.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#cambio-de-rubro-modificacion-presupuestal)
 - **Modificación del Equipo Humano:** Cambio de participantes e investigadores.  
-  Guía de referencia: [VI-GU-19](../archivo_maestro/VI-GU-19.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#cambio-de-participante)
+  Guía de referencia: [VI-GU-19](../archivo_maestro/VI-GU-19.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#cambio-o-inclusion-de-participantes)
 - **Cambio de Responsable Institucional:**  
-  Guía de referencia: [VI-GU-01](../archivo_maestro/VI-GU-01.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#cambio-de-responsable)
+  Guía de referencia: [VI-GU-01](../archivo_maestro/VI-GU-01.md) | Síntesis: [Modificaciones y Tramites](../02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md#cambio-de-responsable-del-proyecto)
 - **Gestión y Plazo de Compromisos Académicos:**  
   Guías de referencia: [VI-GU-09](../archivo_maestro/VI-GU-09.md) y [VI-GU-22](../archivo_maestro/VI-GU-22.md) | Síntesis: [Gestion Compromisos](../02_PROCESOS_CLAVE/Gestion_Compromisos.md)
 

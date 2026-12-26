@@ -11,8 +11,6 @@ search:
 
 # Convocatorias CODI
 
-Documento de referencia institucional sobre procedimientos y lineamientos de investigación en la Universidad de Antioquia.
-
 ## Resumen Ejecutivo
 La Universidad de Antioquia y el Comité para el Desarrollo de la Investigación (CODI) convocan a los grupos de investigación de la Universidad de Antioquia a presentar propuestas a la Convocatoria Estrategia para la sostenibilidad y consolidación de los grupos de investigación 2026.
 

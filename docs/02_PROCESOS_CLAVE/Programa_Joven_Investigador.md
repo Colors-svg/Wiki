@@ -9,35 +9,31 @@ El **Programa Joven Investigador (JI)** de la Universidad de Antioquia es una es
 
 ```mermaid
 flowchart TD
-    classDef tutor fill:#081810,stroke:#35944B,stroke-width:1.5px,color:#E1EFE6,rx:6px,ry:6px;
-    classDef est fill:#0D2115,stroke:#026937,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef decision fill:#112B1B,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef final fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:8px,ry:8px;
 
     subgraph ETAPA1 ["1. Adjudicación y Matrícula de Cupo"]
         direction TB
-        TUT["Tutor Postula a Convocatoria JI<br><small>Asociación de propuesta a grupo de investigación</small>"]:::tutor
-        ADJ["Adjudicación de Cupo por Vicerrectoría<br><small>Publicación de lista de seleccionados</small>"]:::tutor
-        MAT_CUPO["Matrícula del Cupo en SIIU<br><small>Diligenciamiento de objetivos y metodología</small>"]:::tutor
+        TUT["Tutor Postula a Convocatoria JI<br><small>Asociación de propuesta a grupo de investigación</small>"]
+        ADJ["Adjudicación de Cupo por Vicerrectoría<br><small>Publicación de lista de seleccionados</small>"]
+        MAT_CUPO["Matrícula del Cupo en SIIU<br><small>Diligenciamiento de objetivos y metodología</small>"]
         TUT --> ADJ --> MAT_CUPO
     end
 
     subgraph ETAPA2 ["2. Registro de Hoja de Vida y Datos Bancarios"]
         direction TB
-        SEL_EST["Selección del Estudiante o Joven Graduado"]:::est
-        REG_HV["Vinculación de Cédula en SIIU<br><small>Importación automática de notas desde MARES</small>"]:::est
-        BANCO["Validación Estricta de Cuenta Bancaria<br><small>Cuenta tradicional personal (NO Nequi/Daviplata)</small>"]:::est
-        CONF_HV["Confirmación y Firma del Compromiso"]:::est
+        SEL_EST["Selección del Estudiante o Joven Graduado"]
+        REG_HV["Vinculación de Cédula en SIIU<br><small>Importación automática de notas desde MARES</small>"]
+        BANCO["Validación Estricta de Cuenta Bancaria<br><small>Cuenta tradicional personal (NO Nequi/Daviplata)</small>"]
+        CONF_HV["Confirmación y Firma del Compromiso"]
         SEL_EST --> REG_HV --> BANCO --> CONF_HV
     end
 
     subgraph ETAPA3 ["3. Ejecución, Prórroga y Certificación"]
         direction TB
-        CONV["Generación de Convenio de Pasantía<br><small>Pago mensual de estímulo económico</small>"]:::decision
-        EJEC_JI["Desarrollo del Plan Formativo"]:::decision
-        PRORR{"¿Requiere Prórroga?"}:::decision
-        SOL_PRORR["Solicitud de Prórroga de Cupo<br><small>Hasta por 6 meses adicionales</small>"]:::decision
-        FIN_JI["Aprobación de Informe y Certificación Final"]:::final
+        CONV["Generación de Convenio de Pasantía<br><small>Pago mensual de estímulo económico</small>"]
+        EJEC_JI["Desarrollo del Plan Formativo"]
+        PRORR{"¿Requiere Prórroga?"}
+        SOL_PRORR["Solicitud de Prórroga de Cupo<br><small>Hasta por 6 meses adicionales</small>"]
+        FIN_JI["Aprobación de Informe y Certificación Final"]
         CONV --> EJEC_JI --> PRORR
         PRORR -->|SÍ| SOL_PRORR --> FIN_JI
         PRORR -->|NO| FIN_JI

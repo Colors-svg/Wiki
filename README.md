@@ -1,54 +1,58 @@
 # Documentación y Base de Conocimiento del SIIU
-### Vicerrectoría de Investigación — Universidad de Antioquia
 
-Portal técnico y operativo del **Sistema de Información para la Investigación Universitaria (SIIU)**, diseñado para la consulta integral de procesos, convocatorias, trámites administrativos y normatividad vigente.
+Portal técnico, operativo y normativo del **Sistema de Información para la Investigación Universitaria (SIIU)** — Universidad de Antioquia (iniciativa comunitaria no oficial basada en documentación pública).
 
-> **Acceso a la Wiki Interactiva en Línea:**  
-> Navegue por la documentación estructurada con buscador integrado, diagramas de proceso y barra lateral de navegación en:  
-> **[https://colors-svg.github.io/Wiki/](https://colors-svg.github.io/Wiki/)**
+> **Wiki interactiva en línea:** [https://colors-svg.github.io/Wiki/](https://colors-svg.github.io/Wiki/)
 
 ---
 
-## Estructura de la Documentación
+## Estructura de la Wiki (5 Pestañas)
 
-### 1. Manuales Operativos por Perfil
-- **Investigador Principal / Tutor:** Formulación, radicación, gestión de compromisos académicos, cupos de Joven Investigador y trámites administrativos.
-- **Centro de Investigación / Extensión:** Evaluación técnica formal, devoluciones para ajustes, emisión de avales institucionales y aprobación de trámites.
-- **Vicerrectoría de Investigación:** Parametrización del sistema, gestión de convocatorias, asignación de evaluadores pares, trámites en instancias centrales (CODI) y liquidación de proyectos.
-
-### 2. Procesos Clave del Ciclo de Vida
-- **Matrícula e Inscripción:** Proyectos en convocatoria interna, proyectos inscritos con financiación externa y primer proyecto.
-- **Evaluación y Aval:** Criterios de evaluación técnica de Centro, protocolo de subsanación y asignación de pares evaluadores.
-- **Inicio Formal:** Verificación de pólizas, contratos, centros de costo y formalización de acta de inicio.
-- **Modificaciones Administrativas:** Prórrogas de ejecución, traslados presupuestales (cambio de rubro) y modificaciones en el equipo de trabajo.
-- **Compromisos y Seguimiento:** Carga de informes parciales, finales, productos y solicitudes de plazo.
-- **Programa Joven Investigador:** Matrícula de cupos asignados, verificación de requisitos bancarios y solicitudes de prórroga.
-- **Cierre y Liquidación:** Emisión de paz y salvos técnicos, acta de cierre y liquidación financiera.
-- **Reportes y Certificaciones:** Emisión de certificados de participación, constancias de evaluación y reportes consolidados.
-
-### 3. Normativa Institucional y Archivo Maestro
-- **Archivo Maestro de Procesos (31 Documentos):** Transcripción fidedigna de las 21 guías de proceso (`VI-GU-*`) y 10 instructivos técnicos (`VI-IN-*`).
-- **Archivo Maestro de Legalidad (21 Documentos):** Transcripción íntegra de las 21 leyes, acuerdos superiores y resoluciones rectorales que rigen la investigación en la UdeA (`archivo_maestro/legalidad/`).
-- **Marco Normativo Wiki (21 Fichas Didácticas):** Fichas operativas con diagramas Mermaid, tablas de impacto y enlaces cruzados hacia el SIIU (`wiki/05_MARCO_NORMATIVO/`).
-- **Matriz de Concordancia Normativa:** Mapa central de contenido que articula trámites del SIIU con normas habilitantes (`wiki/00_INICIO_Y_MOCS/MOC_Marco_Normativo.md`).
+1. **Inicio** — Portada con tarjetas de tarea, [inicio rápido (5 min)](docs/inicio-rapido.md), [preguntas frecuentes (FAQ)](docs/faq.md) y mapas de contenido (`MOC_*`).
+2. **Guía SIIU** — Manuales por rol (Investigador, Centro, Vicerrectoría), 9 procesos del ciclo de vida, fichas rápidas, catálogo de formatos, glosario y catálogo oficial de 31 documentos.
+3. **Normativa** — 21 fichas didácticas de acuerdos superiores, leyes, resoluciones rectorales y manuales agrupadas por tema (organización, finanzas/contratación, PI/ética/SIIU).
+4. **Ecosistema UdeA** — Portal de Investigación Central (CODI, 66 circulares, formatos, ética, acceso abierto) y caso aplicado de la Facultad de Ciencias Económicas / CIC (9 grupos individuales, semilleros, revistas, 20 comités y directorio).
+5. **Archivo Fuente** — Transcripciones fieles 1 a 1 de las guías `VI-GU-*`, instructivos `VI-IN-*`, `TR-CODI-833` y 21 normas `LEG-*`, además de enlaces a los PDFs originales y la información legal del sitio.
 
 ---
 
 ## Organización del Repositorio
 
 ```text
-├── mkdocs.yml                      # Configuración de compilación para GitHub Pages
-├── docs/                          # Directorio fuente de la documentación web
-├── wiki/                          # Base de conocimiento modular y didáctica
-│   ├── 00_INICIO_Y_MOCS/          # Mapas de contenido (Ciclo, Roles, Trámites, Marco Normativo)
-│   ├── 01_ROLES/                  # Manuales por rol operativo (Investigador, Centro, Vicerrectoría)
-│   ├── 02_PROCESOS_CLAVE/         # Procedimientos secuenciales detallados
-│   ├── 03_GUIAS_RAPIDAS_CHEAT_SHEETS/ # Resúmenes ejecutivos y reglas de oro
-│   ├── 04_GLOSARIO_Y_CONCEPTOS/   # Glosario oficial y catálogo de 31 docs
-│   └── 05_MARCO_NORMATIVO/        # 21 fichas didácticas del marco legal UdeA
-├── archivo_maestro/               # Transcripciones fidedignas 1 a 1
-│   ├── VI-GU-* / VI-IN-*          # 31 documentos de guías e instructivos
-│   └── legalidad/                 # 21 documentos normativos íntegros (Leyes, CSU, Resoluciones)
-├── fuentes_pdf/                   # Documentos PDF originales de la Vicerrectoría
-└── Legalidad/                     # Normativa legal original en PDF de la Universidad
+├── mkdocs.yml                         # Configuración MkDocs Material (5 pestañas, modo claro/oscuro)
+├── docs/                              # Fuente web publicada en GitHub Pages
+│   ├── 00_INICIO_Y_MOCS/              # Mapas de contenido (MOC)
+│   ├── 01_ROLES/                      # Manuales por rol operativo y gobernanza
+│   ├── 02_PROCESOS_CLAVE/             # 9 flujos secuenciales del ciclo de vida
+│   ├── 03_GUIAS_RAPIDAS_CHEAT_SHEETS/ # Fichas rápidas, reglas de oro y formatos
+│   ├── 04_GLOSARIO_Y_CONCEPTOS/       # Glosario y catálogo de 31 documentos
+│   ├── 05_MARCO_NORMATIVO/            # 21 fichas didácticas del marco legal UdeA
+│   ├── 06_CIENCIAS_ECONOMICAS_CIC/    # CIC, 9 grupos en fichas, semilleros, revistas y 20 comités
+│   ├── 07_INVESTIGACION_CENTRAL_UDEA/ # CODI, formatos, circulares VRI, ética y acceso abierto
+│   ├── archivo_maestro/               # Transcripciones fieles VI-GU, VI-IN y legalidad/
+│   ├── assets/                        # Logotipos SVG UdeA, horizonte 3D y 863 figuras PNG
+│   ├── javascripts/                   # Carga bajo demanda de Mermaid, zoom modal y logos duales
+│   └── stylesheets/extra.css          # Sistema editorial v2 basado en Paleta-Udea
+├── overrides/                         # Plantillas Jinja2 (fuentes web, nav prev/next y footer)
+├── fuentes_pdf/                       # PDFs originales de la Vicerrectoría
+├── Legalidad/                         # PDFs originales de Acuerdos Superiores y Resoluciones
+└── scripts/                           # Utilidades de validación y extracción en Python
+```
+
+---
+
+## Desarrollo y Verificación Local
+
+```bash
+# Compilar en modo estricto (detecta enlaces y anclas rotos)
+uv run --python 3.12 --with mkdocs-material mkdocs build --strict
+
+# Servir localmente con recarga en vivo
+uv run --python 3.12 --with mkdocs-material mkdocs serve
+
+# Verificar codificación de archivos Markdown
+python3 scripts/check_encoding.py
+
+# Desplegar a GitHub Pages
+uv run --python 3.12 --with mkdocs-material mkdocs gh-deploy --force
 ```

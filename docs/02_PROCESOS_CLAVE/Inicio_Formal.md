@@ -9,32 +9,28 @@ La aprobación de un proyecto en una convocatoria no autoriza de manera automát
 
 ```mermaid
 flowchart TD
-    classDef aprobado fill:#081810,stroke:#35944B,stroke-width:1.5px,color:#E1EFE6,rx:6px,ry:6px;
-    classDef req fill:#0D2115,stroke:#026937,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef reg fill:#112B1B,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef ejec fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:8px,ry:8px;
 
-    APROB["Proyecto en Estado Aprobado<br><small>Asignación presupuestal oficial de la convocatoria</small>"]:::aprobado --> REQ
+    APROB["Proyecto en Estado Aprobado<br><small>Asignación presupuestal oficial de la convocatoria</small>"] --> REQ
 
     subgraph REQ ["1. Verificación y Aporte de Requisitos Previos"]
         direction TB
-        R1["Centro de Costos Institucional<br><small>Código contable expedido por Presupuesto</small>"]:::req
-        R2["Pólizas de Garantía y Amparos<br><small>Buen manejo, cumplimiento y calidad</small>"]:::req
-        R3["Contrato o Convenio Legalizado<br><small>Minuta suscrita con el ente financiador</small>"]:::req
-        R4["Aval Ético y Permisos Ambientales<br><small>Concepto definitivo comités de ética</small>"]:::req
+        R1["Centro de Costos Institucional<br><small>Código contable expedido por Presupuesto</small>"]
+        R2["Pólizas de Garantía y Amparos<br><small>Buen manejo, cumplimiento y calidad</small>"]
+        R3["Contrato o Convenio Legalizado<br><small>Minuta suscrita con el ente financiador</small>"]
+        R4["Aval Ético y Permisos Ambientales<br><small>Concepto definitivo comités de ética</small>"]
     end
 
     REQ --> REG_SIIU
 
     subgraph REG_SIIU ["2. Diligenciamiento en SIIU (Vicerrectoría)"]
         direction TB
-        S1["Vinculación de Amparos de Pólizas<br><small>Vigencias, valores asegurados y compañías</small>"]:::reg
-        S2["Asignación de Centro de Costos<br><small>Articulación contable en SIIU</small>"]:::reg
-        S3["Fijación de Cronograma Oficial<br><small>Fechas exactas de inicio y terminación</small>"]:::reg
-        S4["Firma y Publicación de Acta de Inicio<br><small>Acto administrativo formal de apertura</small>"]:::reg
+        S1["Vinculación de Amparos de Pólizas<br><small>Vigencias, valores asegurados y compañías</small>"]
+        S2["Asignación de Centro de Costos<br><small>Articulación contable en SIIU</small>"]
+        S3["Fijación de Cronograma Oficial<br><small>Fechas exactas de inicio y terminación</small>"]
+        S4["Firma y Publicación de Acta de Inicio<br><small>Acto administrativo formal de apertura</small>"]
     end
 
-    REG_SIIU --> EJEC["Estado: EN EJECUCIÓN<br><small>Habilitación de rubros presupuestales y novedades</small>"]:::ejec
+    REG_SIIU --> EJEC["Estado: EN EJECUCIÓN<br><small>Habilitación de rubros presupuestales y novedades</small>"]
 ```
 
 

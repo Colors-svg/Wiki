@@ -58,12 +58,6 @@ flowchart TD
     PUNTAJE -- "No" --> RECHAZO["No recomendado"]
     JURADO --> INICIO["5. Inicio Formal (Máx. 2 meses)<br/>Acta de Acuerdo (PI) y ejecución hasta 18 meses"]
 
-    classDef main fill:#026937,stroke:#35944B,color:#ffffff,stroke-width:2px;
-    classDef step fill:#111722,stroke:#3EBDAC,color:#ffffff,stroke-width:1px;
-    classDef warn fill:#35944B,stroke:#8DC63F,color:#ffffff,stroke-width:2px;
-    class IP,JURADO main;
-    class CENTRO,PARES,TERCER,INICIO,RECHAZO step;
-    class PUNTAJE warn;
 ```
 
 ### Reglas críticas de inicio y duración

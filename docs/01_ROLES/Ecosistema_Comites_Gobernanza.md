@@ -11,25 +11,22 @@ Cada estado, aval, novedad o liquidación dentro del SIIU responde a competencia
 
 ```mermaid
 flowchart TD
-    classDef inst fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF;
-    classDef comite fill:#0E7774,stroke:#3EBDAC,stroke-width:1.5px,color:#FFFFFF;
-    classDef accion fill:#137598,stroke:#8DC63F,stroke-width:1.5px,color:#FFFFFF;
 
-    CSU["Consejo Superior Universitario<br><i>(Máxima Autoridad Normativa)</i>"]:::inst
-    CODI["CODI — Comité para el Desarrollo de la Investigación<br><i>(Políticas, Fondos Centrales y Convocatorias)</i>"]:::inst
-    CONSEJO_FAC["Consejo de Facultad / Escuela / Instituto<br><i>(Aval Institucional y Dedicaciones Docentes)</i>"]:::comite
-    COMITE_TEC["Comité Técnico del Centro de Investigación<br><i>(Evaluación Académica, Pares y Seguimiento)</i>"]:::comite
-    COMITE_DEP["Comité de Investigación de Departamento<br><i>(Pertinencia de Líneas y Grupos)</i>"]:::comite
+    CSU["Consejo Superior Universitario<br><i>(Máxima Autoridad Normativa)</i>"]
+    CODI["CODI — Comité para el Desarrollo de la Investigación<br><i>(Políticas, Fondos Centrales y Convocatorias)</i>"]
+    CONSEJO_FAC["Consejo de Facultad / Escuela / Instituto<br><i>(Aval Institucional y Dedicaciones Docentes)</i>"]
+    COMITE_TEC["Comité Técnico del Centro de Investigación<br><i>(Evaluación Académica, Pares y Seguimiento)</i>"]
+    COMITE_DEP["Comité de Investigación de Departamento<br><i>(Pertinencia de Líneas y Grupos)</i>"]
 
     CSU --> CODI
     CODI --> CONSEJO_FAC
     CONSEJO_FAC --> COMITE_TEC
     COMITE_TEC --> COMITE_DEP
 
-    COMITE_DEP -. "Filtro inicial de pertinencia" .-> FORMULACION["Matrícula en SIIU"]:::accion
-    COMITE_TEC -. "Asignación evaluadores y concepto técnico" .-> AVAL["Aval Técnico del Centro"]:::accion
-    CONSEJO_FAC -. "Aprobación de descargue y recursos contrapartida" .-> INICIO["Acta de Inicio Formal"]:::accion
-    CODI -. "Resolución de adjudicación y presupuesto central" .-> EJECUCION["Ejecución y Novedades"]:::accion
+    COMITE_DEP -. "Filtro inicial de pertinencia" .-> FORMULACION["Matrícula en SIIU"]
+    COMITE_TEC -. "Asignación evaluadores y concepto técnico" .-> AVAL["Aval Técnico del Centro"]
+    CONSEJO_FAC -. "Aprobación de descargue y recursos contrapartida" .-> INICIO["Acta de Inicio Formal"]
+    CODI -. "Resolución de adjudicación y presupuesto central" .-> EJECUCION["Ejecución y Novedades"]
 ```
 
 ---

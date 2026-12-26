@@ -1,7 +1,6 @@
-/* Wiki SIIU — logo según esquema de color.
+/* Wiki SIIU — logo institucional según esquema de color.
  * Regla de marca: escudo verde #026937 sobre fondos claros,
- * blanco puro sobre fondos oscuros. Material guarda el esquema
- * en data-md-color-scheme del <body>.
+ * blanco puro sobre fondos oscuros (header y footer).
  */
 (function () {
   'use strict';
@@ -20,10 +19,10 @@
 
   function syncLogo() {
     var want = currentScheme() === 'slate' ? WHITE : GREEN;
-    var imgs = document.querySelectorAll('.md-header__button.md-logo img');
+    var imgs = document.querySelectorAll('.md-logo img, img.wiki-logo-adaptive');
     for (var k = 0; k < imgs.length; k++) {
       var cur = imgs[k].getAttribute('src') || '';
-      if (cur.slice(-want.length) !== want) {
+      if (cur && cur.slice(-want.length) !== want) {
         imgs[k].setAttribute('src', withFile(cur, want));
       }
     }

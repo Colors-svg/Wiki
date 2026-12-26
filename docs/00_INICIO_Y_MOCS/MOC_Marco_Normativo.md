@@ -124,7 +124,7 @@ flowchart LR
 
 ## 4. Navegación Transversal de la Wiki
 
-- :material-home: **Volver al Portal Principal:** [HOME](HOME.md)
+- :material-home: **Volver al Portal Principal:** [Inicio de la Wiki](../index.md)
 - :material-account-group: **MOC por Perfiles y Roles:** [MOC_Por_Roles](MOC_Por_Roles.md)
 - :material-refresh: **MOC Ciclo de Vida del Proyecto:** [MOC_Ciclo_de_Vida_Proyectos](MOC_Ciclo_de_Vida_Proyectos.md)
 - :material-clipboard-list: **MOC de Trámites y Modificaciones:** [MOC_Tramites_y_Solicitudes](MOC_Tramites_y_Solicitudes.md)

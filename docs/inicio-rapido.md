@@ -34,14 +34,12 @@ search:
 
 ```mermaid
 flowchart LR
-    classDef paso fill:#0D2115,stroke:#35944B,stroke-width:1.5px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef fin fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:8px,ry:8px;
 
-    P1["1. Formula y radica<br><small>8 pestañas + Enviar a Centro</small>"]:::paso --> P2["2. Subsanación<br><small>Corrige si te devuelven</small>"]:::paso
-    P2 --> P3["3. Inicio formal<br><small>Contratos, pólizas, centro de costos</small>"]:::paso
-    P3 --> P4["4. Ejecución<br><small>Prórrogas y cambios de rubro</small>"]:::paso
-    P4 --> P5["5. Compromisos<br><small>Informes y productos en PDF</small>"]:::paso
-    P5 --> P6["6. Cierre y liquidación<br><small>Paz y salvo + acta</small>"]:::fin
+    P1["1. Formula y radica<br><small>8 pestañas + Enviar a Centro</small>"] --> P2["2. Subsanación<br><small>Corrige si te devuelven</small>"]
+    P2 --> P3["3. Inicio formal<br><small>Contratos, pólizas, centro de costos</small>"]
+    P3 --> P4["4. Ejecución<br><small>Prórrogas y cambios de rubro</small>"]
+    P4 --> P5["5. Compromisos<br><small>Informes y productos en PDF</small>"]
+    P5 --> P6["6. Cierre y liquidación<br><small>Paz y salvo + acta</small>"]
 ```
 
 !!! note "Amplía cualquier diagrama"

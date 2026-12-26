@@ -12,23 +12,19 @@ Los **Compromisos** representan las obligaciones científicas, tecnológicas y d
 
 ```mermaid
 flowchart TD
-    classDef estado fill:#081810,stroke:#35944B,stroke-width:1.5px,color:#E1EFE6,rx:6px,ry:6px;
-    classDef decision fill:#0D2115,stroke:#026937,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef accion fill:#112B1B,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef final fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:8px,ry:8px;
 
     subgraph GESTION_COMPROMISOS ["Ciclo de Vida de los Compromisos Académicos"]
         direction TB
-        A["Compromiso Pendiente<br><small>Fecha límite y término fijado</small>"]:::estado
-        D1{"¿Está a tiempo para entregar?"}:::decision
+        A["Compromiso Pendiente<br><small>Fecha límite y término fijado</small>"]
+        D1{"¿Está a tiempo para entregar?"}
         
-        C["Carga de Informe o Soporte en PDF<br><small>Subsanación de evidencias y productos</small>"]:::accion
-        SOL_PLAZO["Radicación de Solicitud de Plazo<br><small>Trámite especial de prórroga puntual</small>"]:::accion
+        C["Carga de Informe o Soporte en PDF<br><small>Subsanación de evidencias y productos</small>"]
+        SOL_PLAZO["Radicación de Solicitud de Plazo<br><small>Trámite especial de prórroga puntual</small>"]
         
-        EVAL_CEN["Evaluación por Centro de Investigación<br><small>Revisión técnica de la justificación</small>"]:::accion
+        EVAL_CEN["Evaluación por Centro de Investigación<br><small>Revisión técnica de la justificación</small>"]
         
-        REV["Revisión Técnico-Académica del Centro<br><small>Verificación de la calidad del producto</small>"]:::accion
-        CUMP["Compromiso Cumplido y Aprobado<br><small>Hito acreditado en el proyecto</small>"]:::final
+        REV["Revisión Técnico-Académica del Centro<br><small>Verificación de la calidad del producto</small>"]
+        CUMP["Compromiso Cumplido y Aprobado<br><small>Hito acreditado en el proyecto</small>"]
     end
 
     A --> D1

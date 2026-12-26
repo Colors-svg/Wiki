@@ -9,23 +9,20 @@ El financiamiento interno de la investigación en la Universidad de Antioquia es
 
 ```mermaid
 flowchart TD
-    classDef central fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF;
-    classDef fondo fill:#0E7774,stroke:#3EBDAC,stroke-width:1.5px,color:#FFFFFF;
-    classDef accion fill:#137598,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF;
 
-    CODI["<b>CODI / Vicerrectoría de Investigación</b><br/>Financiamiento Interno y Fondos Especiales"]:::central
+    CODI["<b>CODI / Vicerrectoría de Investigación</b><br/>Financiamiento Interno y Fondos Especiales"]
 
-    SOST["<b>Estrategia de Sostenibilidad (2026)</b><br/>Consolidación de Grupos Categorizados"]:::fondo
-    PRIMER["<b>Fondo Primer Proyecto</b><br/>Docentes Nóveles sin Financiación Previa"]:::fondo
-    CPC["<b>Fondos CPC y ASC</b><br/>Comunicación Pública y Apropiación Social"]:::fondo
-    JI["<b>Programa Joven Investigador</b><br/>Cupos CODI y Financiados por Proyectos"]:::fondo
+    SOST["<b>Estrategia de Sostenibilidad (2026)</b><br/>Consolidación de Grupos Categorizados"]
+    PRIMER["<b>Fondo Primer Proyecto</b><br/>Docentes Nóveles sin Financiación Previa"]
+    CPC["<b>Fondos CPC y ASC</b><br/>Comunicación Pública y Apropiación Social"]
+    JI["<b>Programa Joven Investigador</b><br/>Cupos CODI y Financiados por Proyectos"]
 
     CODI --> SOST
     CODI --> PRIMER
     CODI --> CPC
     CODI --> JI
 
-    SOST -. "Matrícula en SIIU" .-> SIIU["<b>Flujo Operativo SIIU</b><br/>Aval de Centro → Evaluación → Acta de Inicio"]:::accion
+    SOST -. "Matrícula en SIIU" .-> SIIU["<b>Flujo Operativo SIIU</b><br/>Aval de Centro → Evaluación → Acta de Inicio"]
     PRIMER -. "Matrícula en SIIU" .-> SIIU
     CPC -. "Según Tabla de Productos UdeA" .-> SIIU
     JI -. "Convenio de Pasantía y CDP" .-> SIIU

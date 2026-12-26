@@ -19,36 +19,31 @@ El proceso de matrícula en el **SIIU** es la puerta de entrada para todas las i
 
 ```mermaid
 flowchart TD
-    classDef inicio fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:8px,ry:8px;
-    classDef decision fill:#081810,stroke:#35944B,stroke-width:1.5px,color:#E1EFE6,rx:6px,ry:6px;
-    classDef tipo fill:#0D2115,stroke:#026937,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
-    classDef pestana fill:#091910,stroke:#35944B,stroke-width:1.5px,color:#E1EFE6,rx:6px,ry:6px;
-    classDef final fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:8px,ry:8px;
 
-    START(["Inicio: Postulación de Proyecto"]):::inicio --> TIPO{"Selección de Modalidad"}:::decision
+    START(["Inicio: Postulación de Proyecto"]) --> TIPO{"Selección de Modalidad"}
     
-    TIPO -->|Convocatoria Interna CODI| CONV["1. Proyectos en Convocatoria<br><small>Recursos ordinarios o especiales UdeA</small>"]:::tipo
-    TIPO -->|Financiación Externa Minciencias| INS["2. Proyectos Inscritos<br><small>Recursos externos aprobados con carta</small>"]:::tipo
-    TIPO -->|Docente sin Historial Previo| PRIM["3. Primer Proyecto<br><small>Creación de ficha y registro docente</small>"]:::tipo
+    TIPO -->|Convocatoria Interna CODI| CONV["1. Proyectos en Convocatoria<br><small>Recursos ordinarios o especiales UdeA</small>"]
+    TIPO -->|Financiación Externa Minciencias| INS["2. Proyectos Inscritos<br><small>Recursos externos aprobados con carta</small>"]
+    TIPO -->|Docente sin Historial Previo| PRIM["3. Primer Proyecto<br><small>Creación de ficha y registro docente</small>"]
 
     subgraph PESTANAS ["Estructura de las 8 Pestañas Obligatorias"]
         direction TB
-        P1["1. Información General<br><small>Título, grupo, centro, línea y resumen</small>"]:::pestana
-        P2["2. Descripción y Cronograma<br><small>Metodología, objetivos e hitos con CKEditor</small>"]:::pestana
-        P3["3. Presupuesto Detallado<br><small>Rubros financiables, contrapartida y entidades</small>"]:::pestana
-        P4["4. Participantes y Dedicación<br><small>IP, coinvestigadores y horas/semana</small>"]:::pestana
-        P5["5. Compromisos y Productos<br><small>Artículos, patentes, tesis y apropiación social</small>"]:::pestana
-        P6["6. Información Complementaria<br><small>ODS, Misión de Sabios y Agendas G8</small>"]:::pestana
-        P7["7. Documentos Soporte<br><small>Cartas de aval, comités éticos y cotizaciones</small>"]:::pestana
-        P8["8. Verificación y Envío<br><small>Validación de consistencia y radicación final</small>"]:::pestana
+        P1["1. Información General<br><small>Título, grupo, centro, línea y resumen</small>"]
+        P2["2. Descripción y Cronograma<br><small>Metodología, objetivos e hitos con CKEditor</small>"]
+        P3["3. Presupuesto Detallado<br><small>Rubros financiables, contrapartida y entidades</small>"]
+        P4["4. Participantes y Dedicación<br><small>IP, coinvestigadores y horas/semana</small>"]
+        P5["5. Compromisos y Productos<br><small>Artículos, patentes, tesis y apropiación social</small>"]
+        P6["6. Información Complementaria<br><small>ODS, Misión de Sabios y Agendas G8</small>"]
+        P7["7. Documentos Soporte<br><small>Cartas de aval, comités éticos y cotizaciones</small>"]
+        P8["8. Verificación y Envío<br><small>Validación de consistencia y radicación final</small>"]
     end
 
     CONV --> PESTANAS
     INS --> PESTANAS
     PRIM --> PESTANAS
 
-    PESTANAS --> ENVIO["Radicación en SIIU"]:::pestana
-    ENVIO --> FIN(["Estado: Enviado a Centro"]):::final
+    PESTANAS --> ENVIO["Radicación en SIIU"]
+    ENVIO --> FIN(["Estado: Enviado a Centro"])
 ```
 
 
@@ -86,7 +81,7 @@ flowchart TD
 
 ### Pestaña 2: Descripción y Cronograma
 - Resumen ejecutivo, planteamiento del problema, justificación, marco teórico, objetivos generales y específicos, metodología y resultados esperados.
-- Uso del editor de texto enriquecido: consultar [#editor-ckeditor](#editor-ckeditor).
+- Uso del editor de texto enriquecido: consultar [#editor-ckeditor](#3-editor-de-texto-ckeditor-en-siiu).
 - Cronograma de actividades distribuido por bimestres o semestres.
 
 ### Pestaña 3: Presupuesto Detallado
@@ -135,12 +130,10 @@ El editor integrado permite dar formato a la formulación metodológica. Para ev
 
 ```mermaid
 flowchart LR
-    classDef step fill:#081810,stroke:#35944B,stroke-width:1.5px,color:#E1EFE6,rx:6px,ry:6px;
-    classDef final fill:#026937,stroke:#8DC63F,stroke-width:2px,color:#FFFFFF,rx:6px,ry:6px;
 
-    A["1. Texto en Word o Docs"]:::step -->|Copiar texto| B["2. Pegar Texto Plano (Ctrl+Shift+V)"]:::step
-    B -->|Formato en barra SIIU| C["3. Aplicar Estilos Limpios"]:::step
-    C -->|Botón de tabla nativo| D["4. Insertar Tabla en CKEditor"]:::final
+    A["1. Texto en Word o Docs"] -->|Copiar texto| B["2. Pegar Texto Plano (Ctrl+Shift+V)"]
+    B -->|Formato en barra SIIU| C["3. Aplicar Estilos Limpios"]
+    C -->|Botón de tabla nativo| D["4. Insertar Tabla en CKEditor"]
 ```
 
 

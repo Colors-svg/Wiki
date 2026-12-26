@@ -19,8 +19,6 @@ search:
 
 # Comité Central de Ética en Investigación
 
-Documento de referencia institucional sobre procedimientos y lineamientos de investigación en la Universidad de Antioquia.
-
 ## Resumen Ejecutivo
 Documentación institucional y lineamientos oficiales de Comité Central de Ética en Investigación en el Sistema Universitario de Investigación de la Universidad de Antioquia.
 

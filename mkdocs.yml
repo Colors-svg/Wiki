@@ -1,35 +1,39 @@
 site_name: Wiki SIIU
 site_description: Base de Conocimiento y Guía Operativa del Sistema de Información para la Investigación Universitaria — Universidad de Antioquia
 site_author: Comunidad Universitaria UdeA · Guía Independiente
+site_url: https://colors-svg.github.io/Wiki/
+repo_url: https://github.com/Colors-svg/Wiki
+repo_name: Colors-svg/Wiki
+edit_uri: edit/main/docs/
 copyright: Iniciativa académica independiente no oficial · Basada en la documentación pública del SIIU — Universidad de Antioquia
 
 theme:
   name: material
   custom_dir: overrides
   language: es
-  logo: assets/logo-udea-blanco.svg
+  logo: assets/logo-udea.svg
   favicon: assets/favicon.svg
+  font: false
   palette:
-    # Modo oscuro por defecto con toggle a claro
-    - scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Cambiar a modo claro
+    # Modo claro por defecto para lectura académica prolongada, con toggle a oscuro
     - scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-night
         name: Cambiar a modo oscuro
-  font:
-    text: Inter
-    code: JetBrains Mono
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
   features:
     - navigation.instant
     - navigation.instant.progress
     - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.indexes
     - navigation.path
@@ -38,13 +42,14 @@ theme:
     - toc.follow
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
+    - content.action.edit
 
 extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
-  - javascripts/vendor/mermaid.min.js
   - javascripts/mermaid-init.js
   - javascripts/diagram-zoom.js
   - javascripts/site-logo.js
@@ -79,138 +84,210 @@ nav:
   - Inicio:
       - index.md
       - Inicio rápido (5 min): inicio-rapido.md
-      - Ciclo de vida de proyectos: 00_INICIO_Y_MOCS/MOC_Ciclo_de_Vida_Proyectos.md
-      - Mapa por roles: 00_INICIO_Y_MOCS/MOC_Por_Roles.md
-      - Trámites y solicitudes: 00_INICIO_Y_MOCS/MOC_Tramites_y_Solicitudes.md
-      - Reportes y constancias: 00_INICIO_Y_MOCS/MOC_Reportes_y_Constancias.md
-  - Roles y gobernanza:
-      - Investigador principal y tutor: 01_ROLES/Rol_Investigador.md
-      - Centro de investigación: 01_ROLES/Rol_Centro_Investigacion.md
-      - Vicerrectoría de Investigación: 01_ROLES/Rol_Vicerrectoria.md
-      - Comités y gobernanza: 01_ROLES/Ecosistema_Comites_Gobernanza.md
-      - Caso aplicado (CIC): 01_ROLES/Caso_Aplicado_Centro_Facultad.md
-  - Procesos:
-      - Matrícula de proyectos: 02_PROCESOS_CLAVE/Matricula_Proyectos.md
-      - Evaluación y aval: 02_PROCESOS_CLAVE/Evaluacion_y_Aval.md
-      - Convocatorias y fondos CODI: 02_PROCESOS_CLAVE/Convocatorias_y_Fondos_CODI.md
-      - Inicio formal: 02_PROCESOS_CLAVE/Inicio_Formal.md
-      - Modificaciones y trámites: 02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md
-      - Gestión de compromisos: 02_PROCESOS_CLAVE/Gestion_Compromisos.md
-      - Programa Joven Investigador: 02_PROCESOS_CLAVE/Programa_Joven_Investigador.md
-      - Cierre y liquidación: 02_PROCESOS_CLAVE/Cierre_y_Liquidacion.md
-      - Reportes y certificaciones: 02_PROCESOS_CLAVE/Reportes_y_Certificaciones.md
-  - Guías rápidas:
       - Preguntas frecuentes (FAQ): faq.md
-      - Ficha rápida investigador: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/CheatSheet_Investigador.md
-      - Ficha rápida centro: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/CheatSheet_Centro.md
-      - Reglas de oro SIIU: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/Reglas_Oro_SIIU.md
-      - Catálogo de formatos: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/Catalogo_Formatos_Oficiales.md
-  - Glosario:
-      - Glosario de términos: 04_GLOSARIO_Y_CONCEPTOS/Glosario_Terminos_SIIU.md
-      - Catálogo oficial (31 documentos): 04_GLOSARIO_Y_CONCEPTOS/Catalogo_Normativo_31_Docs.md
-  - Marco normativo:
-      - Índice general normativo: 00_INICIO_Y_MOCS/MOC_Marco_Normativo.md
-      - Acuerdo Superior 01 de 1994 — Estatuto General: 05_MARCO_NORMATIVO/AS_01_1994_Estatuto_General.md
-      - Acuerdo Superior 083 de 1996 — Estatuto Profesoral: 05_MARCO_NORMATIVO/AS_083_1996_Estatuto_Profesoral.md
-      - Acuerdo Superior 086 de 1996 — Profesores de Cátedra en Proyectos: 05_MARCO_NORMATIVO/AS_086_1996_Profesores_Catedra_Proyectos.md
-      - Acuerdo Superior 121 de 1997 — Estatuto Presupuestal: 05_MARCO_NORMATIVO/AS_121_1997_Estatuto_Presupuestal.md
-      - Acuerdo Superior 124 de 1997 — Estatuto de Extensión: 05_MARCO_NORMATIVO/AS_124_1997_Estatuto_Extension.md
-      - Acuerdo Superior 204 de 2001 — Sistema Universitario de Investigación: 05_MARCO_NORMATIVO/AS_204_2001_Sistema_Universitario_Investigacion.md
-      - Acuerdo Superior 253 de 2003 — Docentes de Cátedra y Ocasionales: 05_MARCO_NORMATIVO/AS_253_2003_Docentes_Catedra_Ocasionales.md
-      - Acuerdo Superior 284 de 2004 — Gestión Tecnológica e Innovación: 05_MARCO_NORMATIVO/AS_284_2004_Gestion_Tecnologica.md
-      - Resolución Rectoral 21231 de 2005 — Estatuto de Propiedad Intelectual: 05_MARCO_NORMATIVO/RR_21231_2005_Estatuto_Propiedad_Intelectual.md
-      - Acuerdo Superior 350 de 2007 — Estatuto Financiero Histórico: 05_MARCO_NORMATIVO/AS_350_2007_Estatuto_Financiero.md
-      - Acuerdo Superior 418 de 2014 — Política de Prácticas Académicas: 05_MARCO_NORMATIVO/AS_418_2014_Politica_Practicas.md
-      - Acuerdo Superior 419 de 2014 — Estatuto General de Contratación: 05_MARCO_NORMATIVO/AS_419_2014_Estatuto_Contratacion.md
-      - Resolución Rectoral 39475 de 2014 — Reglamento de Contratación: 05_MARCO_NORMATIVO/RR_39475_2014_Reglamento_Contratacion.md
-      - Resolución Rectoral 39477 de 2014 — Referente Ético e Integridad: 05_MARCO_NORMATIVO/RR_39477_2014_Referente_Etico.md
-      - Manual DJ-MA-02 — Manual de Interventoría y Supervisión: 05_MARCO_NORMATIVO/DJ_MA_02_Manual_Interventoria.md
-      - Ley 1838 de 2017 — Creación de Spin-offs Universitarias: 05_MARCO_NORMATIVO/Ley_1838_2017_Spinoffs.md
-      - Acuerdo Superior 451 de 2018 — Política de Acceso Abierto: 05_MARCO_NORMATIVO/AS_451_2018_Politica_Acceso_Abierto.md
-      - Acuerdo Superior 466 de 2020 — Estatuto Financiero Vigente: 05_MARCO_NORMATIVO/AS_466_2020_Estatuto_Financiero_Vigente.md
-      - Resolución Rectoral 49544 de 2022 — Nuevo Estatuto de Propiedad Intelectual: 05_MARCO_NORMATIVO/RR_49544_2022_Nuevo_Estatuto_PI.md
-      - Resolución Rectoral 51525 de 2024 — Ajustes Operativos al SIIU: 05_MARCO_NORMATIVO/RR_51525_2024_Ajustes_SIIU.md
-      - Resolución Rectoral 00968 de 2026 — Modernización Universitaria: 05_MARCO_NORMATIVO/RR_00968_2026_Modernizacion.md
-  - Investigación central:
-      - 07_INVESTIGACION_CENTRAL_UDEA/index.md
-      - CODI (Comité y Cronograma 2026): 07_INVESTIGACION_CENTRAL_UDEA/codi.md
-      - Catálogo maestro de formatos (18): 07_INVESTIGACION_CENTRAL_UDEA/catalogo_formatos_descargables.md
-      - Procedimientos y formatos: 07_INVESTIGACION_CENTRAL_UDEA/procedimientos_formatos.md
-      - Vicerrectoría de Investigación: 07_INVESTIGACION_CENTRAL_UDEA/vicerrectoria.md
-      - Sede de Investigación (SIU): 07_INVESTIGACION_CENTRAL_UDEA/siu.md
-      - Atención al ciudadano VRI: 07_INVESTIGACION_CENTRAL_UDEA/atencion_ciudadano.md
-      - Comité Central de Ética: 07_INVESTIGACION_CENTRAL_UDEA/comite_central_etica.md
-      - Permisos de investigación: 07_INVESTIGACION_CENTRAL_UDEA/permisos_investigacion.md
-      - Convocatorias CODI: 07_INVESTIGACION_CENTRAL_UDEA/convocatorias_codi.md
-      - Convocatorias externas: 07_INVESTIGACION_CENTRAL_UDEA/convocatorias_externas.md
-      - Fondos de apoyo: 07_INVESTIGACION_CENTRAL_UDEA/fondos_investigacion.md
-      - Fondo Primer Proyecto (TR CODI 833): 07_INVESTIGACION_CENTRAL_UDEA/fondo_primer_proyecto.md
-      - Programa Jóvenes Investigadores: 07_INVESTIGACION_CENTRAL_UDEA/programa_jovenes_investigadores.md
-      - SIIU (Portal Central): 07_INVESTIGACION_CENTRAL_UDEA/siiu.md
-      - Circulares de Vicerrectoría (66): 07_INVESTIGACION_CENTRAL_UDEA/circulares_vicerrectoria.md
-      - Reglamento de investigación: 07_INVESTIGACION_CENTRAL_UDEA/reglamento_investigacion.md
-      - Propiedad intelectual: 07_INVESTIGACION_CENTRAL_UDEA/propiedad_intelectual.md
-      - Política de acceso abierto: 07_INVESTIGACION_CENTRAL_UDEA/acceso_abierto.md
-      - Conflicto de intereses financieros: 07_INVESTIGACION_CENTRAL_UDEA/conflicto_intereses_financieros.md
-  - Facultad Ciencias Económicas (CIC):
-      - 06_CIENCIAS_ECONOMICAS_CIC/index.md
-      - Centro de Investigaciones (CIC): 06_CIENCIAS_ECONOMICAS_CIC/centro_investigacion.md
-      - Arquitectura funcional del CIC: 06_CIENCIAS_ECONOMICAS_CIC/arquitectura_funcional.md
-      - Grupos de investigación activos: 06_CIENCIAS_ECONOMICAS_CIC/grupos_investigacion_activos.md
-      - Matriz conformación de comités: 06_CIENCIAS_ECONOMICAS_CIC/matriz_conformacion_comites.md
-      - Asesorías y consultorías CIC: 06_CIENCIAS_ECONOMICAS_CIC/asesorias_consultorias.md
-      - Centro de documentación FCE: 06_CIENCIAS_ECONOMICAS_CIC/centro_documentacion.md
-      - Departamentos académicos: 06_CIENCIAS_ECONOMICAS_CIC/departamentos.md
-      - Directorio administrativo FCE: 06_CIENCIAS_ECONOMICAS_CIC/directorio_administrativo.md
-      - Semilleros de investigación:
-          - Panorama de semilleros: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/semilleros-general.md
-          - Ángelo (Macroeconomía): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/angelo-macroeconomia.md
-          - COMPHOR: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/comphor.md
-          - Financiero (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/financiero-gicco.md
-          - GESTOR: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/gestor.md
-          - IMARK: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/imark.md
-          - Innovación FCE (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/innovacion-fce-gicco.md
-          - SIFI (GIFI): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/sifi-gifi.md
-          - SILES (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/siles-gicco.md
-      - Publicaciones y revistas:
-          - Catálogo de publicaciones: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/publicaciones-general.md
-          - Borradores Depto. Economía: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/borradores-departamento-economia.md
-          - Revista Lecturas de Economía: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-lecturas-economia.md
-          - Revista Contaduría UdeA: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-contaduria.md
-          - Perfil de Coyuntura Económica: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-perfil-coyuntura.md
-          - Revista Adversia: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-adversia.md
-          - Revista Conexiones: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-conexiones.md
-          - Revista Oikos: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-oikos.md
-      - Comités de gobierno:
-          - Consejo de Facultad: 06_CIENCIAS_ECONOMICAS_CIC/comites/consejo-facultad.md
-          - Comité Técnico: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-tecnico.md
-          - Comité Administrativo: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-administrativo.md
-          - Aseguramiento de la Calidad: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-aseguramiento-calidad.md
-          - Asuntos Estudiantiles: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-asuntos-estudiantiles.md
-          - Inv. Ciencias Administrativas: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-investigaciones-departamento-ciencias-administrativas.md
-          - Inv. Ciencias Contables: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-investigaciones-departamento-ciencias-contables.md
-          - Revistas Ciencias Contables: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-revistas-departamento-ciencias-contables.md
-          - Comité de Posgrados: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-posgrados.md
-          - Posgrados por departamentos: 06_CIENCIAS_ECONOMICAS_CIC/comites/comites-programas-posgrados-departamentos.md
-          - Comité de Currículo: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-curriculo.md
-          - Comité de Carrera: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-carrera.md
-          - Carrera Ciencias Administrativas: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-carrera-departamento-ciencias-administrativas.md
-          - Carrera Economía: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-carrera-departamento-economia.md
-          - Comité de Prácticas: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-practicas.md
-          - Evaluación Profesoral: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-evaluacion-profesoral.md
-          - Comité de Egresados: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-egresados.md
-          - Comité de Clima: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-clima.md
-          - Comité de Emergencias: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-emergencias.md
-          - Comité de Género: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-genero.md
-  - Documentos fuente:
-      - Guías e instructivos (Archivo Maestro): archivo_maestro/index.md
-      - Normativa institucional (Archivo Maestro): archivo_maestro/legalidad/index.md
-      - PDFs originales de la VRI (GitHub): https://github.com/Colors-svg/Wiki/tree/main/fuentes_pdf
-      - PDFs normativos (GitHub): https://github.com/Colors-svg/Wiki/tree/main/Legalidad
-  - Información legal:
-      - Resumen legal: legal/index.md
-      - Políticas y aclaraciones: legal/politicas-y-aclaraciones.md
-      - Términos de uso: legal/terminos.md
-      - Privacidad y datos: legal/privacidad.md
-      - Cookies y sesión: legal/cookies.md
-      - Licencias y reuso: legal/licencias.md
+      - Mapas de contenido:
+          - Ciclo de vida de proyectos: 00_INICIO_Y_MOCS/MOC_Ciclo_de_Vida_Proyectos.md
+          - Mapa por roles: 00_INICIO_Y_MOCS/MOC_Por_Roles.md
+          - Trámites y solicitudes: 00_INICIO_Y_MOCS/MOC_Tramites_y_Solicitudes.md
+          - Reportes y constancias: 00_INICIO_Y_MOCS/MOC_Reportes_y_Constancias.md
+  - Guía SIIU:
+      - Roles y gobernanza:
+          - Investigador principal y tutor: 01_ROLES/Rol_Investigador.md
+          - Centro de investigación: 01_ROLES/Rol_Centro_Investigacion.md
+          - Vicerrectoría de Investigación: 01_ROLES/Rol_Vicerrectoria.md
+          - Comités y gobernanza: 01_ROLES/Ecosistema_Comites_Gobernanza.md
+          - Caso aplicado (CIC): 01_ROLES/Caso_Aplicado_Centro_Facultad.md
+      - Procesos clave:
+          - Matrícula de proyectos: 02_PROCESOS_CLAVE/Matricula_Proyectos.md
+          - Evaluación y aval: 02_PROCESOS_CLAVE/Evaluacion_y_Aval.md
+          - Convocatorias y fondos CODI: 02_PROCESOS_CLAVE/Convocatorias_y_Fondos_CODI.md
+          - Inicio formal: 02_PROCESOS_CLAVE/Inicio_Formal.md
+          - Modificaciones y trámites: 02_PROCESOS_CLAVE/Modificaciones_y_Tramites.md
+          - Gestión de compromisos: 02_PROCESOS_CLAVE/Gestion_Compromisos.md
+          - Programa Joven Investigador: 02_PROCESOS_CLAVE/Programa_Joven_Investigador.md
+          - Cierre y liquidación: 02_PROCESOS_CLAVE/Cierre_y_Liquidacion.md
+          - Reportes y certificaciones: 02_PROCESOS_CLAVE/Reportes_y_Certificaciones.md
+      - Guías rápidas:
+          - Ficha rápida investigador: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/CheatSheet_Investigador.md
+          - Ficha rápida centro: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/CheatSheet_Centro.md
+          - Reglas de oro SIIU: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/Reglas_Oro_SIIU.md
+          - Catálogo de formatos: 03_GUIAS_RAPIDAS_CHEAT_SHEETS/Catalogo_Formatos_Oficiales.md
+      - Glosario y catálogo:
+          - Glosario de términos: 04_GLOSARIO_Y_CONCEPTOS/Glosario_Terminos_SIIU.md
+          - Catálogo oficial (31 documentos): 04_GLOSARIO_Y_CONCEPTOS/Catalogo_Normativo_31_Docs.md
+  - Normativa:
+      - 00_INICIO_Y_MOCS/MOC_Marco_Normativo.md
+      - Estatutos y organización:
+          - AS 01 de 1994 · Estatuto General: 05_MARCO_NORMATIVO/AS_01_1994_Estatuto_General.md
+          - AS 083 de 1996 · Estatuto Profesoral: 05_MARCO_NORMATIVO/AS_083_1996_Estatuto_Profesoral.md
+          - AS 086 de 1996 · Cátedra en Proyectos: 05_MARCO_NORMATIVO/AS_086_1996_Profesores_Catedra_Proyectos.md
+          - AS 124 de 1997 · Estatuto de Extensión: 05_MARCO_NORMATIVO/AS_124_1997_Estatuto_Extension.md
+          - AS 204 de 2001 · Sistema Univ. de Investigación: 05_MARCO_NORMATIVO/AS_204_2001_Sistema_Universitario_Investigacion.md
+          - AS 253 de 2003 · Cátedra y Ocasionales: 05_MARCO_NORMATIVO/AS_253_2003_Docentes_Catedra_Ocasionales.md
+          - AS 418 de 2014 · Prácticas Académicas: 05_MARCO_NORMATIVO/AS_418_2014_Politica_Practicas.md
+      - Finanzas y contratación:
+          - AS 466 de 2020 · Estatuto Financiero Vigente: 05_MARCO_NORMATIVO/AS_466_2020_Estatuto_Financiero_Vigente.md
+          - AS 419 de 2014 · Estatuto de Contratación: 05_MARCO_NORMATIVO/AS_419_2014_Estatuto_Contratacion.md
+          - RR 39475 de 2014 · Reglamento de Contratación: 05_MARCO_NORMATIVO/RR_39475_2014_Reglamento_Contratacion.md
+          - Manual DJ-MA-02 · Interventoría y Supervisión: 05_MARCO_NORMATIVO/DJ_MA_02_Manual_Interventoria.md
+          - AS 121 de 1997 · Estatuto Presupuestal (hist.): 05_MARCO_NORMATIVO/AS_121_1997_Estatuto_Presupuestal.md
+          - AS 350 de 2007 · Estatuto Financiero (hist.): 05_MARCO_NORMATIVO/AS_350_2007_Estatuto_Financiero.md
+      - Propiedad intelectual, ética y SIIU:
+          - RR 49544 de 2022 · Nuevo Estatuto de PI: 05_MARCO_NORMATIVO/RR_49544_2022_Nuevo_Estatuto_PI.md
+          - RR 21231 de 2005 · Estatuto de PI (hist.): 05_MARCO_NORMATIVO/RR_21231_2005_Estatuto_Propiedad_Intelectual.md
+          - AS 284 de 2004 · Gestión Tecnológica: 05_MARCO_NORMATIVO/AS_284_2004_Gestion_Tecnologica.md
+          - Ley 1838 de 2017 · Spin-offs Universitarias: 05_MARCO_NORMATIVO/Ley_1838_2017_Spinoffs.md
+          - AS 451 de 2018 · Política de Acceso Abierto: 05_MARCO_NORMATIVO/AS_451_2018_Politica_Acceso_Abierto.md
+          - RR 39477 de 2014 · Referente Ético: 05_MARCO_NORMATIVO/RR_39477_2014_Referente_Etico.md
+          - RR 51525 de 2024 · Ajustes Operativos SIIU: 05_MARCO_NORMATIVO/RR_51525_2024_Ajustes_SIIU.md
+          - RR 00968 de 2026 · Modernización Universitaria: 05_MARCO_NORMATIVO/RR_00968_2026_Modernizacion.md
+  - Ecosistema UdeA:
+      - Investigación central (VRI/CODI):
+          - 07_INVESTIGACION_CENTRAL_UDEA/index.md
+          - CODI y Cronograma 2026: 07_INVESTIGACION_CENTRAL_UDEA/codi.md
+          - Catálogo de formatos (18): 07_INVESTIGACION_CENTRAL_UDEA/catalogo_formatos_descargables.md
+          - Procedimientos y formatos: 07_INVESTIGACION_CENTRAL_UDEA/procedimientos_formatos.md
+          - Vicerrectoría de Investigación: 07_INVESTIGACION_CENTRAL_UDEA/vicerrectoria.md
+          - Sede de Investigación (SIU): 07_INVESTIGACION_CENTRAL_UDEA/siu.md
+          - Atención al ciudadano VRI: 07_INVESTIGACION_CENTRAL_UDEA/atencion_ciudadano.md
+          - Comité Central de Ética: 07_INVESTIGACION_CENTRAL_UDEA/comite_central_etica.md
+          - Permisos de investigación: 07_INVESTIGACION_CENTRAL_UDEA/permisos_investigacion.md
+          - Convocatorias CODI: 07_INVESTIGACION_CENTRAL_UDEA/convocatorias_codi.md
+          - Convocatorias externas: 07_INVESTIGACION_CENTRAL_UDEA/convocatorias_externas.md
+          - Fondos de apoyo: 07_INVESTIGACION_CENTRAL_UDEA/fondos_investigacion.md
+          - Fondo Primer Proyecto (TR 833): 07_INVESTIGACION_CENTRAL_UDEA/fondo_primer_proyecto.md
+          - Jóvenes Investigadores: 07_INVESTIGACION_CENTRAL_UDEA/programa_jovenes_investigadores.md
+          - SIIU (Portal central): 07_INVESTIGACION_CENTRAL_UDEA/siiu.md
+          - Circulares VRI (66): 07_INVESTIGACION_CENTRAL_UDEA/circulares_vicerrectoria.md
+          - Reglamento de investigación: 07_INVESTIGACION_CENTRAL_UDEA/reglamento_investigacion.md
+          - Propiedad intelectual: 07_INVESTIGACION_CENTRAL_UDEA/propiedad_intelectual.md
+          - Política de acceso abierto: 07_INVESTIGACION_CENTRAL_UDEA/acceso_abierto.md
+          - Conflicto de intereses (FCOI): 07_INVESTIGACION_CENTRAL_UDEA/conflicto_intereses_financieros.md
+      - Ciencias Económicas (CIC):
+          - 06_CIENCIAS_ECONOMICAS_CIC/index.md
+          - Centro de Investigaciones (CIC): 06_CIENCIAS_ECONOMICAS_CIC/centro_investigacion.md
+          - Arquitectura funcional: 06_CIENCIAS_ECONOMICAS_CIC/arquitectura_funcional.md
+          - Grupos de investigación:
+              - Directorio de grupos (9): 06_CIENCIAS_ECONOMICAS_CIC/grupos_investigacion_activos.md
+              - COMPHOR: 06_CIENCIAS_ECONOMICAS_CIC/grupos/comphor.md
+              - Economía de la Salud (GES): 06_CIENCIAS_ECONOMICAS_CIC/grupos/ges.md
+              - Estudios Regionales (GER): 06_CIENCIAS_ECONOMICAS_CIC/grupos/ger.md
+              - Gestión Organizacional (GESTOR): 06_CIENCIAS_ECONOMICAS_CIC/grupos/gestor.md
+              - Contables (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/grupos/gicco.md
+              - Marketing (IMARK): 06_CIENCIAS_ECONOMICAS_CIC/grupos/imark.md
+              - Finanzas (GIFI): 06_CIENCIAS_ECONOMICAS_CIC/grupos/gifi.md
+              - Macroeconomía Aplicada: 06_CIENCIAS_ECONOMICAS_CIC/grupos/macroeconomia-aplicada.md
+              - Microeconomía Aplicada: 06_CIENCIAS_ECONOMICAS_CIC/grupos/microeconomia-aplicada.md
+          - Matriz de comités: 06_CIENCIAS_ECONOMICAS_CIC/matriz_conformacion_comites.md
+          - Asesorías y consultorías: 06_CIENCIAS_ECONOMICAS_CIC/asesorias_consultorias.md
+          - Centro de documentación FCE: 06_CIENCIAS_ECONOMICAS_CIC/centro_documentacion.md
+          - Departamentos académicos: 06_CIENCIAS_ECONOMICAS_CIC/departamentos.md
+          - Directorio administrativo FCE: 06_CIENCIAS_ECONOMICAS_CIC/directorio_administrativo.md
+          - Semilleros de investigación:
+              - Panorama de semilleros: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/semilleros-general.md
+              - Ángelo (Macroeconomía): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/angelo-macroeconomia.md
+              - COMPHOR: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/comphor.md
+              - Financiero (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/financiero-gicco.md
+              - GESTOR: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/gestor.md
+              - IMARK: 06_CIENCIAS_ECONOMICAS_CIC/semilleros/imark.md
+              - Innovación FCE (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/innovacion-fce-gicco.md
+              - SIFI (GIFI): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/sifi-gifi.md
+              - SILES (GICCO): 06_CIENCIAS_ECONOMICAS_CIC/semilleros/siles-gicco.md
+          - Publicaciones y revistas:
+              - Catálogo de publicaciones: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/publicaciones-general.md
+              - Borradores Depto. Economía: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/borradores-departamento-economia.md
+              - Lecturas de Economía: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-lecturas-economia.md
+              - Contaduría UdeA: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-contaduria.md
+              - Perfil de Coyuntura Económica: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-perfil-coyuntura.md
+              - Adversia: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-adversia.md
+              - Conexiones: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-conexiones.md
+              - Oikos: 06_CIENCIAS_ECONOMICAS_CIC/publicaciones/revista-oikos.md
+          - Comités de gobierno:
+              - Consejo de Facultad: 06_CIENCIAS_ECONOMICAS_CIC/comites/consejo-facultad.md
+              - Comité Técnico: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-tecnico.md
+              - Comité Administrativo: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-administrativo.md
+              - Aseguramiento de la Calidad: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-aseguramiento-calidad.md
+              - Asuntos Estudiantiles: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-asuntos-estudiantiles.md
+              - Inv. Ciencias Administrativas: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-investigaciones-departamento-ciencias-administrativas.md
+              - Inv. Ciencias Contables: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-investigaciones-departamento-ciencias-contables.md
+              - Revistas Ciencias Contables: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-revistas-departamento-ciencias-contables.md
+              - Comité de Posgrados: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-posgrados.md
+              - Posgrados por departamentos: 06_CIENCIAS_ECONOMICAS_CIC/comites/comites-programas-posgrados-departamentos.md
+              - Comité de Currículo: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-curriculo.md
+              - Comité de Carrera: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-carrera.md
+              - Carrera Ciencias Administrativas: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-carrera-departamento-ciencias-administrativas.md
+              - Carrera Economía: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-carrera-departamento-economia.md
+              - Comité de Prácticas: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-practicas.md
+              - Evaluación Profesoral: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-evaluacion-profesoral.md
+              - Comité de Egresados: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-egresados.md
+              - Comité de Clima: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-clima.md
+              - Comité de Emergencias: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-emergencias.md
+              - Comité de Género: 06_CIENCIAS_ECONOMICAS_CIC/comites/comite-genero.md
+  - Archivo Fuente:
+      - Guías e instructivos (VI):
+          - archivo_maestro/index.md
+          - TR-CODI-833 · Primer Proyecto: archivo_maestro/TR-CODI-833-Primer-Proyecto.md
+          - VI-GU-01 · Cambio de responsable: archivo_maestro/VI-GU-01.md
+          - VI-GU-04 · Cierre de proyectos: archivo_maestro/VI-GU-04.md
+          - VI-GU-06 · Asignación de evaluadores: archivo_maestro/VI-GU-06.md
+          - VI-GU-07 · Configuración convocatoria: archivo_maestro/VI-GU-07.md
+          - VI-GU-08 · Evaluación técnica y aval: archivo_maestro/VI-GU-08.md
+          - VI-GU-09 · Gestión de compromisos: archivo_maestro/VI-GU-09.md
+          - VI-GU-10 · Cupos Joven Investigador: archivo_maestro/VI-GU-10.md
+          - VI-GU-11 · Prórroga cupos JI: archivo_maestro/VI-GU-11.md
+          - VI-GU-12 · Aprobar solicitudes admin.: archivo_maestro/VI-GU-12.md
+          - VI-GU-13 · Avalar y aplicar solicitudes: archivo_maestro/VI-GU-13.md
+          - VI-GU-14 · Configurar trámites admin.: archivo_maestro/VI-GU-14.md
+          - VI-GU-15 · Inicio formal de proyectos: archivo_maestro/VI-GU-15.md
+          - VI-GU-16 · Información complementaria: archivo_maestro/VI-GU-16.md
+          - VI-GU-17 · Matrícula primer proyecto: archivo_maestro/VI-GU-17.md
+          - VI-GU-18 · Proyectos inscritos: archivo_maestro/VI-GU-18.md
+          - VI-GU-19 · Cambio de participante: archivo_maestro/VI-GU-19.md
+          - VI-GU-20 · Cambio de rubro: archivo_maestro/VI-GU-20.md
+          - VI-GU-22 · Plazo en compromisos: archivo_maestro/VI-GU-22.md
+          - VI-GU-23 · Prórroga de proyectos: archivo_maestro/VI-GU-23.md
+          - VI-GU-24 · Proyectos en convocatoria: archivo_maestro/VI-GU-24.md
+          - VI-GU-25 · Editor CKEditor: archivo_maestro/VI-GU-25.md
+          - VI-IN-01 · Constancias por grupo: archivo_maestro/VI-IN-01.md
+          - VI-IN-02 · Reporte historial (v1): archivo_maestro/VI-IN-02.md
+          - VI-IN-05 · Actualización devuelto: archivo_maestro/VI-IN-05.md
+          - VI-IN-06 · Registro estudiante JI: archivo_maestro/VI-IN-06.md
+          - VI-IN-07 · Constancias participación: archivo_maestro/VI-IN-07.md
+          - VI-IN-08 · Constancias evaluador: archivo_maestro/VI-IN-08.md
+          - VI-IN-09 · Información básica: archivo_maestro/VI-IN-09.md
+          - VI-IN-10 · Reporte historial (v2): archivo_maestro/VI-IN-10.md
+          - VI-IN-11 · Reporte por persona: archivo_maestro/VI-IN-11.md
+          - VI-IN-12 · Solicitar actualización: archivo_maestro/VI-IN-12.md
+      - Normativa fiel (LEG):
+          - archivo_maestro/legalidad/index.md
+          - LEG-AS-01-1994 · Estatuto General: archivo_maestro/legalidad/LEG-AS-01-1994.md
+          - LEG-AS-083-1996 · Estatuto Profesoral: archivo_maestro/legalidad/LEG-AS-083-1996.md
+          - LEG-AS-086-1996 · Cátedra en Proyectos: archivo_maestro/legalidad/LEG-AS-086-1996.md
+          - LEG-AS-121-1997 · Estatuto Presupuestal: archivo_maestro/legalidad/LEG-AS-121-1997.md
+          - LEG-AS-124-1997 · Estatuto de Extensión: archivo_maestro/legalidad/LEG-AS-124-1997.md
+          - LEG-AS-204-2001 · Sistema Univ. Inv.: archivo_maestro/legalidad/LEG-AS-204-2001.md
+          - LEG-AS-253-2003 · Cátedra y Ocasionales: archivo_maestro/legalidad/LEG-AS-253-2003.md
+          - LEG-AS-284-2004 · Gestión Tecnológica: archivo_maestro/legalidad/LEG-AS-284-2004.md
+          - LEG-AS-350-2007 · Estatuto Financiero (hist.): archivo_maestro/legalidad/LEG-AS-350-2007.md
+          - LEG-AS-418-2014 · Prácticas Académicas: archivo_maestro/legalidad/LEG-AS-418-2014.md
+          - LEG-AS-419-2014 · Contratación: archivo_maestro/legalidad/LEG-AS-419-2014.md
+          - LEG-AS-451-2018 · Acceso Abierto: archivo_maestro/legalidad/LEG-AS-451-2018.md
+          - LEG-AS-466-2020 · Estatuto Financiero Vigente: archivo_maestro/legalidad/LEG-AS-466-2020.md
+          - LEG-DJ-MA-02 · Manual Interventoría: archivo_maestro/legalidad/LEG-DJ-MA-02.md
+          - LEG-LEY-1838-2017 · Spin-offs: archivo_maestro/legalidad/LEG-LEY-1838-2017.md
+          - LEG-RR-00968-2026 · Modernización: archivo_maestro/legalidad/LEG-RR-00968-2026.md
+          - LEG-RR-21231-2005 · PI (hist.): archivo_maestro/legalidad/LEG-RR-21231-2005.md
+          - LEG-RR-39475-2014 · Reglamento Contratación: archivo_maestro/legalidad/LEG-RR-39475-2014.md
+          - LEG-RR-39477-2014 · Referente Ético: archivo_maestro/legalidad/LEG-RR-39477-2014.md
+          - LEG-RR-49544-2022 · Nuevo Estatuto PI: archivo_maestro/legalidad/LEG-RR-49544-2022.md
+          - LEG-RR-51525-2024 · Ajustes SIIU: archivo_maestro/legalidad/LEG-RR-51525-2024.md
+      - Repositorios PDF originales:
+          - PDFs oficiales de la VRI (GitHub): https://github.com/Colors-svg/Wiki/tree/main/fuentes_pdf
+          - PDFs normativos (GitHub): https://github.com/Colors-svg/Wiki/tree/main/Legalidad
+      - Información legal del sitio:
+          - legal/index.md
+          - Políticas y aclaraciones: legal/politicas-y-aclaraciones.md
+          - Términos de uso: legal/terminos.md
+          - Privacidad y datos: legal/privacidad.md
+          - Cookies y sesión: legal/cookies.md
+          - Licencias y reuso: legal/licencias.md
