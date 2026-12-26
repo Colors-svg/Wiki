@@ -15,9 +15,10 @@
   --udea-lime: #8dc63f;
   --udea-teal: #3ebdac;
 
-  /* Tokens Starlight (modo oscuro por defecto de Starlight — se ajusta abajo con data-theme) */
-  --sl-content-width: 56rem;
-  --sl-sidebar-width: 17.25rem;
+  /* Tokens fluidos Starlight: aprovechan todo el ancho de pantalla sin atrapar contenido */
+  --sl-content-width: min(100%, 82rem);
+  --sl-sidebar-width: 17.5rem;
+  --sl-content-pad-x: clamp(1.25rem, 3vw, 2.75rem);
 }
 
 :root[data-theme='light'] {
@@ -1037,37 +1038,278 @@ header.header {
   color: var(--sl-color-gray-2);
 }
 
-/* Footer a ancho real completo en páginas splash y limpio en interiores */
-.wiki-footer-docnav {
+/* ==========================================================================
+   ANIMACIONES: PROPAGACIÓN CIRCULAR CLARO/OSCURO + TRANSICIONES MPA
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+html.is-theme-transitioning::view-transition-old(root),
+html.is-theme-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.is-theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.is-theme-transitioning::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ==========================================================================
+   LAYOUT FLUIDO (fin del contenido atrapado en tubo estrecho)
+   ========================================================================== */
+
+html:root:not([data-has-sidebar]) {
+  --sl-content-width: min(100%, 96rem);
+}
+
+.content-panel {
+  padding: 1.5rem var(--sl-content-pad-x);
+}
+
+.content-panel .sl-container {
+  max-width: var(--sl-content-width);
   width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-html,
-body {
-  overflow-x: clip;
-}
-
-.wiki-footer-fullbleed {
-  width: 100%;
-}
-
-.wiki-footer-fullbleed .wiki-footer-inner {
-  max-width: 68rem;
   margin-inline: auto;
 }
 
-.wiki-footer-fullbleed .wiki-footer-shell {
-  border-radius: 0;
-  padding: 2rem 1.5rem 1.5rem;
+/* En páginas de lectura, solo la prosa larga mantiene medida cómoda (~78ch).
+   Tablas, tarjetas, diagramas y buscador aprovechan TODO el ancho disponible. */
+.sl-markdown-content > :is(p, ul, ol, blockquote) {
+  max-width: 78ch;
 }
 
-.wiki-footer-fullbleed .wiki-footer-art {
+/* Right TOC sticky (no fixed) para que se detenga antes del footer real */
+@media (min-width: 72rem) {
+  [data-has-sidebar][data-has-toc] .lg\:sl-flex {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    align-items: start;
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: 100%;
+    order: 1;
+    --sl-content-margin-inline: 0;
+  }
+
+  .right-sidebar-container {
+    order: 2;
+    position: sticky;
+    top: var(--sl-nav-height);
+    width: 15rem;
+    height: calc(100vh - var(--sl-nav-height));
+  }
+
+  .right-sidebar {
+    position: static;
+    height: 100%;
+    width: 100%;
+    padding: 1.25rem 1.25rem 2rem 1rem;
+    border-inline-start: 1px solid var(--sl-color-hairline-light);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sl-color-gray-5) transparent;
+  }
+
+  .right-sidebar a {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .right-sidebar-panel,
+  .right-sidebar-panel .sl-container,
+  .right-sidebar-panel starlight-toc,
+  .right-sidebar-panel nav {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================================================================
+   BARRA LATERAL EDITORIAL REFINADA
+   ========================================================================== */
+
+.sidebar-pane::-webkit-scrollbar,
+.right-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-pane::-webkit-scrollbar-thumb,
+.right-sidebar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+}
+
+.sidebar-pane:hover::-webkit-scrollbar-thumb,
+.right-sidebar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--sl-color-gray-5);
+}
+
+.sidebar-content ul.top-level {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar-content summary {
+  border-radius: 0.45rem;
+  padding: 0.42rem 0.55rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sidebar-content summary:hover {
+  background-color: var(--sl-color-gray-6);
+}
+
+.sidebar-content summary .large {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--sl-color-gray-2);
+}
+
+.sidebar-content details > summary .caret {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--sl-color-gray-3);
+}
+
+.sidebar-content a {
+  border-radius: 0.4rem;
+  padding: 0.34rem 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  border-inline-start: 2px solid transparent;
+  transition: color 130ms ease, background-color 130ms ease, padding-inline-start 130ms ease;
+}
+
+.sidebar-content a:hover {
+  background-color: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+}
+
+.sidebar-content a[aria-current='page'] {
+  background-color: var(--wiki-soft);
+  color: var(--wiki-brand);
+  font-weight: 600;
+  border-inline-start-color: var(--wiki-brand);
+}
+
+.sidebar-content details details > summary .large {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sl-color-gray-1);
+}
+
+.sidebar-content ul ul {
+  margin-inline-start: 0.55rem;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid var(--sl-color-hairline-light);
+}
+
+/* ==========================================================================
+   BUSCADOR FLUIDO (/buscar/) — aprovecha pantallas grandes y oculta ceros
+   ========================================================================== */
+
+.wiki-search-page,
+.wiki-search-page .pagefind-ui,
+.wiki-search-page .pagefind-ui__form {
+  --pagefind-ui-scale: 0.96;
+  width: 100%;
+  max-width: none;
+}
+
+.wiki-search-page .pagefind-ui__drawer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.25rem;
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 60rem) {
+  .wiki-search-page .pagefind-ui__drawer {
+    flex-wrap: nowrap;
+  }
+
+  .wiki-search-page .pagefind-ui__filter-panel {
+    position: sticky;
+    top: calc(var(--sl-nav-height) + 1.25rem);
+    align-self: start;
+    flex: 0 0 17.5rem;
+    max-width: 17.5rem;
+    min-width: 15.5rem;
+  }
+
+  .wiki-search-page .pagefind-ui__results-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+.wiki-search-page .pagefind-ui__filter-value.is-zero {
+  display: none;
+}
+
+/* ==========================================================================
+   FOOTER REAL EDGE-TO-EDGE (fuera del sidebar y del ContentPanel)
+   ========================================================================== */
+
+.wiki-doc-footer {
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.wiki-site-footer {
+  width: 100%;
+  margin-top: auto;
+  background-color: var(--sl-color-bg);
+}
+
+.wiki-site-footer .wiki-footer-art {
+  width: 100%;
   margin-top: 0;
+  overflow: hidden;
+  line-height: 0;
+  border-bottom: 2px solid var(--wiki-brand);
+  background: linear-gradient(to bottom, var(--sl-color-bg) 0%, transparent 45%);
 }
 
-[data-has-sidebar='false'] .wiki-footer-fullbleed,
-[data-template='splash'] .wiki-footer-fullbleed {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
+.wiki-site-footer .wiki-footer-art img {
+  width: 100%;
+  height: clamp(7rem, 11vw, 11.5rem);
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+.wiki-site-footer .wiki-footer-shell {
+  width: 100%;
+  background-color: var(--sl-color-gray-6);
+  padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 1.65rem;
+  border-radius: 0;
+}
+
+.wiki-site-footer .wiki-footer-inner {
+  max-width: 88rem;
+  margin-inline: auto;
 }

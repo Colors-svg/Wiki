@@ -1,0 +1,178 @@
+---
+import MobileMenuToggle from '@astrojs/starlight/components/MobileMenuToggle.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="wiki-page-shell">
+  <header class="header"><slot name="header" /></header>
+
+  <div class:list={['wiki-body-grid', { 'has-sidebar': hasSidebar }]}>
+    {
+      hasSidebar && (
+        <nav class="sidebar print:hidden" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+          <MobileMenuToggle />
+          <div id="starlight__sidebar" class="sidebar-pane">
+            <div class="sidebar-content sl-flex">
+              <slot name="sidebar" />
+            </div>
+          </div>
+        </nav>
+      )
+    }
+    <div class="main-frame"><slot /></div>
+  </div>
+
+  <!-- Footer real de ancho completo (fuera del sidebar y del ContentPanel) -->
+  <footer class="wiki-site-footer print:hidden" data-pagefind-ignore>
+    <div class="wiki-footer-art" aria-hidden="true">
+      <img class="wiki-art-light" src="/Wiki/art/udea-horizonte-light.svg" alt="" loading="lazy" />
+      <img class="wiki-art-dark" src="/Wiki/art/udea-horizonte-dark.svg" alt="" loading="lazy" />
+    </div>
+
+    <div class="wiki-footer-shell">
+      <div class="wiki-footer-inner">
+        <div class="wiki-footer-top">
+          <div class="wiki-footer-brand">
+            <img src="/Wiki/favicon.svg" alt="Wiki SIIU" width="26" height="26" />
+            <span>Wiki SIIU — Universidad de Antioquia</span>
+          </div>
+          <a class="wiki-footer-top-btn" href="#_top">Volver arriba ↑</a>
+        </div>
+
+        <div class="wiki-footer-cols">
+          <div>
+            <h3>Aprende la UdeA</h3>
+            <p>Guía comunitaria independiente para entender cómo funciona la Universidad y gestionar proyectos en el SIIU.</p>
+            <a href="/Wiki/conoce-udea/">Explorar guía conceptual →</a>
+          </div>
+          <div>
+            <h3>Búsqueda inteligente</h3>
+            <p>Encuentra trámites, normas, grupos, comités y circulares al instante filtrando por capa, tipo y unidad.</p>
+            <a href="/Wiki/buscar/">Abrir búsqueda con filtros →</a>
+          </div>
+          <div>
+            <h3>Enlaces oficiales</h3>
+            <ul>
+              <li><a href="https://www.udea.edu.co/" target="_blank" rel="noopener noreferrer">Portal Universidad de Antioquia</a></li>
+              <li><a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/investigacion" target="_blank" rel="noopener noreferrer">Vicerrectoría de Investigación</a></li>
+              <li><a href="/Wiki/03_guias_rapidas_cheat_sheets/catalogo_formatos_oficiales/">Catálogo de formatos</a></li>
+              <li><a href="https://github.com/Colors-svg/Wiki" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wiki-footer-bottom">
+          <span>Iniciativa académica independiente no oficial · Basada en documentación pública UdeA</span>
+          <nav aria-label="Legal">
+            <a href="/Wiki/legal/politicas-y-aclaraciones/">Políticas</a>
+            <a href="/Wiki/legal/terminos/">Términos</a>
+            <a href="/Wiki/legal/privacidad/">Privacidad</a>
+            <a href="/Wiki/legal/licencias/">Licencias</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+  @layer starlight.core {
+    .wiki-page-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .header {
+      z-index: var(--sl-z-index-navbar);
+      position: sticky;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: var(--sl-nav-height);
+      border-bottom: 1px solid var(--sl-color-hairline-shade);
+      padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
+      background-color: var(--sl-color-bg-nav);
+    }
+
+    :global([data-has-sidebar]) .header {
+      padding-inline-end: calc(
+        var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
+      );
+    }
+
+    .wiki-body-grid {
+      flex: 1 0 auto;
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .sidebar-pane {
+      visibility: var(--sl-sidebar-visibility, hidden);
+      position: fixed;
+      z-index: var(--sl-z-index-menu);
+      inset-block: var(--sl-nav-height) 0;
+      inset-inline-start: 0;
+      width: 100%;
+      background-color: var(--sl-color-black);
+      overflow-y: auto;
+    }
+
+    :global([aria-expanded='true']) ~ .sidebar-pane {
+      --sl-sidebar-visibility: visible;
+    }
+
+    .sidebar-content {
+      min-height: max-content;
+      padding: 1.15rem var(--sl-sidebar-pad-x) 2rem;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .main-frame {
+      min-width: 0;
+      width: 100%;
+      padding-top: var(--sl-mobile-toc-height);
+    }
+
+    @media (min-width: 50rem) {
+      :global([data-has-sidebar]) .header {
+        padding-inline-end: var(--sl-nav-pad-x);
+      }
+
+      .wiki-body-grid.has-sidebar {
+        display: grid;
+        grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: var(--sl-nav-height);
+        height: calc(100vh - var(--sl-nav-height));
+        min-width: 0;
+      }
+
+      .sidebar-pane {
+        --sl-sidebar-visibility: visible;
+        position: static;
+        width: 100%;
+        height: 100%;
+        background-color: var(--sl-color-bg-sidebar);
+        border-inline-end: 1px solid var(--sl-color-hairline);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--sl-color-gray-5) transparent;
+      }
+
+      .main-frame {
+        padding-top: 0;
+        padding-inline-start: 0;
+      }
+    }
+  }
+</style>

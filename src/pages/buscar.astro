@@ -6,43 +6,49 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
   frontmatter={{
     title: 'Búsqueda con filtros',
     description: 'Encuentra guías, trámites del SIIU, normas, grupos de investigación y documentos oficiales filtrando por capa, tipo, unidad o perfil.',
+    template: 'splash',
     tableOfContents: false,
+    prev: false,
+    next: false,
   }}
 >
-  <p>
-    Busca en toda la base de conocimiento con <strong>Pagefind</strong> (motor local en WebAssembly, sin servidor).
-    Usa el panel de filtros para acotar resultados por <strong>Capa</strong>, <strong>Tipo</strong>, <strong>Unidad</strong> o <strong>Audiencia</strong>.
-  </p>
+  <div class="wiki-buscar-shell">
+    <p>
+      Busca en toda la base de conocimiento con <strong>Pagefind</strong> (motor local en WebAssembly, sin servidor).
+      Acota resultados por <strong>Capa</strong>, <strong>Tipo</strong>, <strong>Unidad</strong> o <strong>Audiencia</strong>.
+    </p>
 
-  <div class="wiki-pill-row" id="wiki-quick-queries">
-    <button type="button" class="wiki-pill" data-q="prórroga">prórroga</button>
-    <button type="button" class="wiki-pill" data-q="CDP CRP">CDP / CRP</button>
-    <button type="button" class="wiki-pill" data-q="joven investigador">joven investigador</button>
-    <button type="button" class="wiki-pill" data-q="matrícula">matrícula</button>
-    <button type="button" class="wiki-pill" data-q="CODI">CODI</button>
-    <button type="button" class="wiki-pill" data-q="acceso abierto">acceso abierto</button>
-    <button type="button" class="wiki-pill" data-q="ORCID">ORCID</button>
+    <div class="wiki-pill-row" id="wiki-quick-queries">
+      <button type="button" class="wiki-pill" data-q="prórroga">prórroga</button>
+      <button type="button" class="wiki-pill" data-q="CDP CRP">CDP / CRP</button>
+      <button type="button" class="wiki-pill" data-q="joven investigador">joven investigador</button>
+      <button type="button" class="wiki-pill" data-q="matrícula">matrícula</button>
+      <button type="button" class="wiki-pill" data-q="CODI">CODI</button>
+      <button type="button" class="wiki-pill" data-q="acceso abierto">acceso abierto</button>
+      <button type="button" class="wiki-pill" data-q="ORCID">ORCID</button>
+    </div>
+
+    <div id="wiki-pagefind" class="wiki-search-page" data-pagefind-ignore></div>
   </div>
-
-  <div id="wiki-pagefind" class="wiki-search-page" data-pagefind-ignore></div>
 
   <link rel="stylesheet" href="/Wiki/pagefind/pagefind-ui.css" />
   <script is:inline src="/Wiki/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     window.addEventListener('DOMContentLoaded', () => {
+      const host = document.getElementById('wiki-pagefind');
       if (typeof window.PagefindUI !== 'function') {
-        const host = document.getElementById('wiki-pagefind');
         if (host) {
           host.innerHTML = '<p>El índice de búsqueda con filtros se genera al compilar el sitio (<code>npm run build</code>).</p>';
         }
         return;
       }
+
       const ui = new window.PagefindUI({
         element: '#wiki-pagefind',
         bundlePath: '/Wiki/pagefind/',
         showSubResults: true,
         showImages: false,
-        excerptLength: 24,
+        excerptLength: 28,
         openFilters: ['Capa', 'Tipo'],
         translations: {
           placeholder: 'Ej. prórroga, aval, CODI, AS 466, semillero...',
@@ -56,6 +62,21 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
           searching: 'Buscando "[SEARCH_TERM]"...',
         },
       });
+
+      // Ocultar opciones de filtro con contador (0) para mantener el panel limpio
+      if (host && typeof MutationObserver !== 'undefined') {
+        const pruneZeros = () => {
+          host.querySelectorAll('.pagefind-ui__filter-value').forEach((el) => {
+            const txt = (el.textContent || '').trim();
+            const isZero = /\(0\)\s*$/.test(txt);
+            const checked = el.querySelector('input:checked');
+            el.style.display = isZero && !checked ? 'none' : '';
+          });
+        };
+        const obs = new MutationObserver(pruneZeros);
+        obs.observe(host, { childList: true, subtree: true, characterData: true });
+      }
+
       const params = new URLSearchParams(window.location.search);
       const initialQuery = params.get('q');
       if (initialQuery) {
